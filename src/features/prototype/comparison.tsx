@@ -30,6 +30,27 @@ const scoreBands = [
   { key: "mid", label: "80–89", test: (x: Application) => x.score >= 80 && x.score < 90 },
   { key: "low", label: "poniżej 80", test: (x: Application) => x.score < 80 },
 ];
+const byDate = {
+  key: "date",
+  label: "data zgłoszenia",
+  text: "według daty zgłoszenia, nie oceny",
+  value: () => 0,
+};
+const sorts = [
+  byDate,
+  {
+    key: "score",
+    label: "Match Score",
+    text: "od najwyższego Match Score",
+    value: (x: Application) => x.score,
+  },
+  {
+    key: "answers",
+    label: "liczba odpowiedzi",
+    text: "od największej liczby odpowiedzi",
+    value: (x: Application) => answeredCount(x.workSample),
+  },
+];
 function answersTag(count: number) {
   if (!count) return "bez odpowiedzi";
   return count === workSampleQuestions.length
@@ -76,7 +97,7 @@ function FilterGroup({
   onToggle,
 }: {
   label: string;
-  options: { key: string; label: string; count: number }[];
+  options: { key: string; label: string; count?: number }[];
   active: string[];
   onToggle: (key: string) => void;
 }) {
@@ -91,7 +112,8 @@ function FilterGroup({
           aria-pressed={active.includes(option.key)}
           onClick={() => onToggle(option.key)}
         >
-          {option.label} ({option.count})
+          {option.label}
+          {option.count !== undefined && ` (${option.count})`}
         </Button>
       ))}
     </div>
@@ -138,6 +160,7 @@ export function ComparisonPage() {
   const [reasons, setReasons] = useState<Record<string, string>>({});
   const [scope, setScope] = useState("all");
   const [bands, setBands] = useState<string[]>([]);
+  const [sortKey, setSortKey] = useState(byDate.key);
   const [confirming, setConfirming] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const moveFocus = useRef(false);
@@ -158,7 +181,11 @@ export function ComparisonPage() {
   const inScope = scopes.find((x) => step === 1 && x.key === scope)?.test ?? (() => true);
   const inBands = (item: Application) =>
     !bands.length || scoreBands.some((band) => bands.includes(band.key) && band.test(item));
-  const visible = applications.filter((x) => inScope(x) && inBands(x));
+  // Applications arrive by date and the sort is stable, so equal values keep that order.
+  const sort = sorts.find((x) => x.key === sortKey) ?? byDate;
+  const visible = applications
+    .filter((x) => inScope(x) && inBands(x))
+    .sort((a, b) => sort.value(b) - sort.value(a));
   const hiddenChoices = selected.filter((id) => !visible.some((x) => x.id === id)).length;
   const groups = [
     { label: "Z odpowiedziami", items: visible.filter((x) => x.workSample) },
@@ -177,6 +204,7 @@ export function ComparisonPage() {
       setSelected([]);
       setReasons({});
       setBands([]);
+      setSortKey(byDate.key);
     } else moveFocus.current = false;
   }
   const choice = (item: Application) => {
@@ -216,16 +244,16 @@ export function ComparisonPage() {
       </h2>
       {step === 0 && (
         <p className="comparison-lead">
-          {job.title} · otwarte zgłoszenia: {applications.length}. Na razie widzisz tylko
-          zgłoszenia. Przykłady pracy pokażemy po zapisaniu wyboru.
+          {job.title} · otwarte zgłoszenia: {applications.length}. Kolejność {sort.text}. Na razie
+          widzisz tylko zgłoszenia. Przykłady pracy pokażemy po zapisaniu wyboru.
         </p>
       )}
       {step === 1 && (
         <p className="comparison-lead">
           {job.title} · otwarte zgłoszenia: {applications.length}. Każdy dostał te same trzy
-          pytania. W każdej grupie kolejność według daty zgłoszenia, nie oceny. Podział mówi tylko,
-          czy osoba odpowiedziała na co najmniej jedno pytanie. Wybierz tylko osoby, które Cię
-          przekonują; nie musi ich być {size}.
+          pytania. W każdej grupie kolejność {sort.text}. Podział mówi tylko, czy osoba
+          odpowiedziała na co najmniej jedno pytanie. Wybierz tylko osoby, które Cię przekonują; nie
+          musi ich być {size}.
         </p>
       )}
       {step < 2 && !applications.length && <Empty>Brak otwartych zgłoszeń na tę ofertę.</Empty>}
@@ -256,8 +284,14 @@ export function ComparisonPage() {
               )
             }
           />
+          <FilterGroup
+            label="Sortuj"
+            options={sorts.filter((x) => step === 1 || x.key !== "answers")}
+            active={[sort.key]}
+            onToggle={setSortKey}
+          />
           <p role="status" className="sr-only">
-            Widoczne zgłoszenia: {visible.length} z {applications.length}
+            Widoczne zgłoszenia: {visible.length} z {applications.length}, kolejność {sort.text}
           </p>
         </div>
       )}

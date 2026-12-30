@@ -87,14 +87,6 @@ function AppRoutes() {
           }
         />
         <Route
-          path="app/porownanie/:jobId"
-          element={
-            <RequireRole role="employer">
-              <ComparisonPage />
-            </RequireRole>
-          }
-        />
-        <Route
           path="app/aplikacje/:id/wyslano"
           element={
             <RequireRole role="candidate">
@@ -126,6 +118,7 @@ function AppRoutes() {
             </RequireRole>
           }
         />
+
         <Route
           path="app/kandydaci"
           element={
@@ -142,6 +135,15 @@ function AppRoutes() {
             </RequireRole>
           }
         />
+        <Route
+          path="app/porownanie/:jobId"
+          element={
+            <RequireRole role="employer">
+              <ComparisonPage />
+            </RequireRole>
+          }
+        />
+
         <Route
           path="app/case"
           element={

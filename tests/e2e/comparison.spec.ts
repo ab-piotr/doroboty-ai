@@ -68,6 +68,18 @@ test("candidate example reaches the recruiter, who chooses before and after read
   await expect(page.locator("main")).not.toContainText(ownPart);
   const save = page.getByRole("button", { name: "Zapisz i pokaż przykłady", exact: true });
   await expect(save).toBeDisabled();
+  const scores = async (scope: string) =>
+    (await page.locator(`${scope} .comparison-person .match-score`).allTextContents()).map((x) =>
+      Number(x.replace(/\D/g, "")),
+    );
+  const sorting = page.getByRole("group", { name: "Sortuj" });
+  await expect(sorting.getByRole("button")).toHaveText(["data zgłoszenia", "Match Score"]);
+  const byDate = await scores("main");
+  await sorting.getByRole("button", { name: "Match Score" }).click();
+  await expect(page.locator("main")).toContainText("od najwyższego Match Score");
+  expect(await scores("main")).toEqual([...byDate].sort((a, b) => b - a));
+  await sorting.getByRole("button", { name: "data zgłoszenia" }).click();
+  expect(await scores("main")).toEqual(byDate);
   await pick(page, ["Marek Nowak", "Ewa Lis", "Paweł Wrona", "Natalia Bąk"]);
   await expect(save).toBeEnabled();
   await page.getByRole("checkbox", { name: "Wybierz: Igor Czech" }).focus();
@@ -94,6 +106,16 @@ test("candidate example reaches the recruiter, who chooses before and after read
       .getByRole("list", { name: "Bez odpowiedzi" })
       .getByRole("checkbox", { name: "Wybierz: Natalia Bąk" }),
   ).toBeVisible();
+  await expect(sorting.getByRole("button", { pressed: true })).toHaveText("data zgłoszenia");
+  await sorting.getByRole("button", { name: "Match Score" }).click();
+  const answered = await scores('[aria-label="Z odpowiedziami"]');
+  expect(answered).toEqual([...answered].sort((a, b) => b - a));
+  await sorting.getByRole("button", { name: "liczba odpowiedzi" }).click();
+  const answeredTags = page
+    .getByRole("list", { name: "Z odpowiedziami" })
+    .locator(".comparison-tags");
+  await expect(answeredTags.first()).toHaveText("komplet odpowiedzi");
+  await expect(answeredTags.last()).toHaveText("odpowiedzi: 2 z 3");
   await page.screenshot({ path: "artifacts/comparison-desktop.png" });
   await page.setViewportSize({ width: 940, height: 1000 });
   await page.screenshot({ path: "artifacts/comparison-medium.png" });

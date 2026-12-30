@@ -452,32 +452,48 @@ export function ApplicationsPage({ employer = false }: { employer?: boolean }) {
       <Field label={employer ? "Szukaj kandydata lub oferty" : "Szukaj oferty"}>
         <Input value={query} onChange={(e) => setQuery(e.target.value)} />
       </Field>
-      <div className="mt-6 space-y-4">
-        {applications.length ? (
-          applications.map((a) => (
+      {employer && applications.length > 0 && (
+        <div className="candidate-columns" aria-hidden="true">
+          <span>Kandydat</span>
+          <span>Podsumowanie</span>
+          <span>Etap</span>
+          <span>Match Score</span>
+        </div>
+      )}
+      <div className={employer ? "candidate-list" : "mt-6 space-y-4"}>
+        {!applications.length && <Empty>Brak aplikacji spełniających kryteria.</Empty>}
+        {applications.map((a) =>
+          employer ? (
+            <article className="candidate-row" key={a.id}>
+              <div>
+                <Link to={`/app/kandydaci/${a.id}`}>{a.candidateName}</Link>
+                <p className="candidate-offer">{a.jobTitle}</p>
+              </div>
+              <p className="candidate-summary">{a.summary}</p>
+              <p className="candidate-stage">{stageLabels[a.stage]}</p>
+              <div>
+                <MatchScore score={a.score} />
+              </div>
+            </article>
+          ) : (
             <article className="prototype-panel" key={a.id}>
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
                   <Link
                     className="text-xl font-semibold text-[var(--gui-link)]"
-                    to={`${employer ? "/app/kandydaci" : "/app/aplikacje"}/${a.id}`}
+                    to={`/app/aplikacje/${a.id}`}
                   >
-                    {employer ? a.candidateName : a.jobTitle}
+                    {a.jobTitle}
                   </Link>
                   <p className="my-3 text-muted-foreground">
-                    {employer
-                      ? a.jobTitle
-                      : state.companies.find((x) => x.id === a.companyId)?.name}
+                    {state.companies.find((x) => x.id === a.companyId)?.name}
                   </p>
                   <p>{stageLabels[a.stage]}</p>
                 </div>
                 <MatchScore score={a.score} />
               </div>
-              {employer && <p className="mt-4 text-muted-foreground">{a.summary}</p>}
             </article>
-          ))
-        ) : (
-          <Empty>Brak aplikacji spełniających kryteria.</Empty>
+          ),
         )}
       </div>
     </>

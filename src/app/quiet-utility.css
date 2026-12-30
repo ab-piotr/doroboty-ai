@@ -1,0 +1,1233 @@
+/* The owner's "quiet utility" look for the whole app (decision of 2026-12-30).
+   Loaded last: it remaps the host tokens and flattens the Poster People recipes.
+   The .quiet class sits on <body>, so dialogs rendered in portals follow it too. */
+:root {
+  --qu-bg: #f7f8fa;
+  --qu-ink: #1c1f26;
+  --qu-mute: #646b7a;
+  --qu-line: #e4e7ec;
+  --qu-line-strong: #c9ced8;
+  --qu-accent: #4a55c4;
+  --qu-font: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --qu-label: 500 11.5px/1.4 ui-monospace, "SF Mono", Menlo, monospace;
+
+  --theme-name: "Quiet Utility";
+  --gui-font-brand: var(--qu-font);
+  --gui-font-ui: var(--qu-font);
+  --gui-font-editorial: var(--qu-font);
+  --gui-font-data: var(--qu-font);
+  --gui-text-xxs: 11.5px;
+  --gui-leading-xxs: 16px;
+  --gui-text-xs: 12px;
+  --gui-text-s: 13.5px;
+  --gui-leading-s: 20px;
+  --gui-text-m: 15px;
+  --gui-leading-m: 22px;
+  --gui-text-l: 18px;
+  --gui-leading-l: 24px;
+  --gui-text-xl: 24px;
+  --gui-leading-xl: 30px;
+  --gui-text-xxl: 32px;
+  --gui-leading-xxl: 40px;
+  --gui-tracking-l: 0;
+  --gui-tracking-xl: 0;
+  --gui-radius-xs: 4px;
+  --gui-radius-s: 5px;
+  --gui-radius-m: 5px;
+  --gui-radius-l: 5px;
+  --gui-radius-xl: 5px;
+
+  --gui-neutral-3: #eef0f4;
+  --gui-neutral-4: var(--qu-line);
+  --gui-neutral-8: var(--qu-mute);
+  --gui-neutral-9: var(--qu-ink);
+  --gui-neutral-10: var(--qu-ink);
+  --gui-color-1: var(--qu-accent);
+  --gui-color-1-transparent: #eef0f4;
+  --gui-color-2: var(--qu-ink);
+  --gui-color-3: var(--qu-line-strong);
+  --gui-canvas: var(--qu-bg);
+  --gui-surface: var(--qu-bg);
+  --gui-text-muted: var(--qu-mute);
+  --gui-edge: var(--qu-line-strong);
+  --gui-focus: var(--qu-ink);
+  --gui-accent-text: #fff;
+  --gui-accent-text-accessible: #fff;
+  --gui-shadow-m: inset 0 0 0 1px var(--qu-line-strong);
+  --gui-edge-shadow: inset 0 0 0 1px var(--qu-line-strong);
+  --gui-control-shadow: inset 0 0 0 1px var(--qu-line-strong);
+  --primary: var(--qu-accent);
+  --primary-foreground: #fff;
+
+  --pp-paper: var(--qu-bg);
+  --pp-surface: transparent;
+  --pp-surface-hover: transparent;
+  --pp-ink: var(--qu-ink);
+  --pp-muted: var(--qu-mute);
+  --pp-line: var(--qu-line);
+  --pp-action: var(--qu-accent);
+  --pp-fact: transparent;
+  --pp-radius: 5px;
+  --pp-radius-small: 4px;
+  --pp-radius-large: 5px;
+  --pp-font-heading: var(--qu-font);
+  --pp-font: var(--qu-font);
+}
+.quiet {
+  color: var(--qu-ink);
+  font: 400 13.5px/1.5 var(--qu-font);
+  letter-spacing: normal;
+}
+.quiet :is(h1, h2, h3) {
+  font-family: inherit;
+  letter-spacing: normal;
+}
+.quiet .page-heading {
+  margin: 0 0 14px;
+}
+.quiet :is(.page-heading, .recruiting-header) h1 {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.quiet :is(.back-link, .record-breadcrumb) {
+  font-size: 12px;
+}
+.quiet .back-link {
+  margin-bottom: 10px;
+}
+.quiet .record-breadcrumb {
+  margin-bottom: 10px;
+}
+.quiet .record-breadcrumb .back-link {
+  margin-bottom: 0;
+}
+
+/* Every action has the same outline; nothing here sends a message, so nothing is filled. */
+.quiet .group\/button {
+  min-height: 30px;
+  padding: 5px 12px;
+  border: 1px solid var(--qu-accent);
+  border-radius: 5px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--qu-accent);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: normal;
+}
+.quiet .group\/button:hover {
+  border-color: var(--qu-ink);
+}
+.quiet .group\/button:disabled {
+  border-color: var(--qu-line-strong);
+  color: var(--qu-mute);
+}
+.quiet :is([data-slot="input"], [data-slot="textarea"]) {
+  min-height: 34px;
+  padding: 6px 10px;
+  border-color: var(--qu-mute);
+  border-radius: 5px;
+  background: transparent;
+  font-size: 13.5px;
+  line-height: 1.5;
+  letter-spacing: normal;
+}
+.quiet [data-slot="textarea"] {
+  min-height: 84px;
+}
+.quiet [data-slot="checkbox"] {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--qu-accent);
+  border-radius: 4px;
+  background: transparent;
+  box-shadow: none;
+}
+.quiet [data-slot="checkbox"][data-checked] {
+  border-color: #0b5a2e;
+  background: #eaf8ef;
+  color: #0b5a2e;
+}
+.quiet [data-slot="checkbox"][data-disabled] {
+  border-color: var(--qu-line-strong);
+}
+.quiet .match-score {
+  display: inline-block;
+  padding: 0 6px;
+  border: 1px solid var(--qu-line-strong);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--qu-ink);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: normal;
+  white-space: nowrap;
+}
+.quiet .match-score[data-score-step="high"] {
+  border-color: #8fcbaf;
+  background: #bfe3d0;
+}
+.quiet .match-score[data-score-step="mid"] {
+  border-color: #c2e0d0;
+  background: #e3f2ea;
+}
+.quiet .prototype-panel {
+  padding: 14px 0;
+  border: 0;
+  border-top: 1px solid var(--qu-line-strong);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.quiet .record-caption {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Candidate list */
+.quiet .comparison-entry {
+  gap: 0;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--qu-line);
+}
+.quiet .comparison-entry .prototype-panel {
+  border-top: 0;
+  padding: 0 0 12px;
+}
+.quiet .comparison-entry h2 {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.quiet .comparison-entry p {
+  margin-top: 0;
+  font-size: 12px;
+}
+.candidate-columns,
+.candidate-row {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr) 130px 124px;
+  gap: 4px 14px;
+}
+.candidate-columns {
+  margin-top: 18px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--qu-line-strong);
+}
+.candidate-columns,
+.quiet .comparison-columns,
+.quiet .comparison-group > h3,
+.quiet .comparison dt,
+.quiet .comparison-application h3,
+.quiet .comparison-filter > span,
+.quiet .work-sample-answers dt,
+.quiet .record-reading h3,
+.quiet .recruiting-margin h2,
+.quiet .comparison-result h2 {
+  font: var(--qu-label);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--qu-mute);
+}
+.candidate-row {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--qu-line);
+}
+.candidate-row > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.candidate-row a {
+  font-weight: 600;
+}
+.candidate-row a:hover {
+  text-decoration: underline;
+}
+.candidate-row .candidate-offer,
+.candidate-row .candidate-stage {
+  font-size: 12px;
+  color: var(--qu-mute);
+}
+
+/* Comparison */
+.quiet .comparison-steps {
+  gap: 4px 16px;
+  margin-bottom: 14px;
+  font-size: 12px;
+}
+.quiet .comparison-heading {
+  margin-bottom: 3px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.quiet .comparison .comparison-lead {
+  margin-bottom: 14px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.quiet .comparison-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin-bottom: 14px;
+}
+.quiet .comparison-filter {
+  gap: 6px;
+}
+.quiet .comparison-filter > span {
+  min-width: 0;
+  margin-right: 4px;
+}
+.quiet .comparison-filter .group\/button {
+  min-height: 24px;
+  padding: 1px 6px;
+  border-color: var(--qu-line-strong);
+  border-radius: 4px;
+  color: var(--qu-ink);
+  font-weight: 400;
+}
+.quiet .comparison-filter .group\/button:is(:hover, [aria-pressed="true"]) {
+  border-color: var(--qu-ink);
+}
+.quiet .comparison-filter .group\/button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px var(--qu-ink);
+}
+/* One choice reads as underlined text; the score steps, which add up, stay boxed. */
+.quiet .comparison-filter:is([aria-label="Pokaż"], [aria-label="Sortuj"]) {
+  gap: 6px 14px;
+}
+.quiet .comparison-filter:is([aria-label="Pokaż"], [aria-label="Sortuj"]) .group\/button {
+  padding: 0;
+  border-width: 0 0 1px;
+  border-color: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--qu-mute);
+}
+.quiet
+  .comparison-filter:is([aria-label="Pokaż"], [aria-label="Sortuj"])
+  .group\/button:is(:hover, [aria-pressed="true"]) {
+  color: var(--qu-ink);
+}
+.quiet
+  .comparison-filter:is([aria-label="Pokaż"], [aria-label="Sortuj"])
+  .group\/button[aria-pressed="true"] {
+  border-color: var(--qu-ink);
+}
+.quiet .comparison-panel {
+  padding: 0;
+  border: 0;
+  border-top: 1px solid var(--qu-line-strong);
+  border-radius: 0;
+  background: transparent;
+}
+.quiet .comparison-columns {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--qu-line-strong);
+}
+.quiet :is(.comparison-row, .comparison-columns, .comparison dl) {
+  column-gap: 14px;
+}
+.quiet .comparison-row {
+  padding: 10px 0;
+}
+.quiet .comparison-row + .comparison-row {
+  border-top-color: var(--qu-line);
+}
+.quiet .comparison-group > h3 {
+  padding: 16px 0 7px;
+  border-bottom: 1px solid var(--qu-line);
+}
+.quiet .comparison-group + .comparison-group {
+  border-top: 1px solid var(--qu-line-strong);
+}
+.quiet .comparison-person strong {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.quiet .comparison .comparison-answer p,
+.quiet .comparison dd,
+.quiet .comparison-application p {
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.quiet .comparison :is(.comparison-answer, .comparison-application) summary {
+  font-size: 12px;
+  color: var(--qu-mute);
+  text-decoration-color: var(--qu-line-strong);
+}
+.quiet .comparison-tags li {
+  padding: 0 6px;
+  border-color: var(--qu-line-strong);
+  border-radius: 4px;
+}
+.quiet :is(.comparison-choice, .comparison-reason label) {
+  font-size: 12px;
+}
+.quiet .comparison-reason label {
+  margin-bottom: 4px;
+}
+.quiet .comparison-bar {
+  margin: 0 0 14px;
+  padding: 10px 0;
+  border: 0;
+  border-top: 1px solid var(--qu-line-strong);
+  border-radius: 0;
+  background: var(--qu-bg);
+  font-weight: 600;
+}
+.quiet .comparison-result {
+  gap: 22px;
+  margin: 14px 0;
+}
+.quiet .comparison-result h2 {
+  margin-bottom: 8px;
+}
+.quiet .comparison-result .record-sheet {
+  padding: 10px 0 0;
+  border: 0;
+  border-top: 1px solid var(--qu-line-strong);
+  border-radius: 0;
+  background: transparent;
+}
+.quiet .comparison-result a {
+  font-weight: 600;
+  text-decoration-color: var(--qu-line-strong);
+}
+.quiet .comparison-result li p {
+  font-size: 13.5px;
+}
+
+/* Candidate record: reading column first, facts behind a hairline */
+.quiet .record-meta {
+  gap: 6px 14px;
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--qu-mute);
+}
+.quiet .record-stage {
+  padding: 0 6px;
+  border: 1px solid var(--qu-ink);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--qu-ink);
+}
+.quiet .recruiting-layout {
+  gap: 40px;
+  margin-top: 18px;
+}
+.quiet .recruiting-layout > .record-sheet {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.quiet .record-tabs {
+  gap: 16px;
+  margin-bottom: 0;
+  border-bottom-color: var(--qu-line-strong);
+}
+.quiet .record-tabs .record-tab {
+  min-height: 32px;
+  padding: 4px 0 8px;
+  border: 0;
+  border-radius: 0;
+  color: var(--qu-mute);
+}
+.quiet .record-tabs .record-tab[data-active] {
+  color: var(--qu-ink);
+}
+.quiet .record-tab[data-active]::after {
+  height: 1px;
+}
+.quiet .record-reading {
+  padding: 14px 0;
+}
+.quiet .record-reading h3 {
+  margin-bottom: 4px;
+}
+.quiet .record-reading :is(p, dd) {
+  max-width: 70ch;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.quiet .work-sample-answers {
+  margin-top: 14px;
+}
+.quiet .work-sample-answers dt {
+  margin-top: 0;
+  padding-top: 12px;
+}
+.quiet .work-sample-answers dd {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--qu-line);
+}
+.quiet .record-section {
+  padding: 14px 0;
+  border-top-color: var(--qu-line);
+}
+.quiet .record-section :is(h2, h3) {
+  margin-bottom: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.quiet .record-section textarea {
+  margin-top: 8px;
+}
+.quiet .record-footer {
+  padding-top: 0;
+  border-top: 0;
+  background: transparent;
+}
+.quiet .record-actions {
+  gap: 6px;
+  margin-top: 8px;
+}
+.quiet .recruiting-margin {
+  padding: 0 0 0 22px;
+  border-left: 1px solid var(--qu-line);
+}
+.quiet .recruiting-margin h2 {
+  margin-bottom: 10px;
+}
+.quiet .process-timeline li {
+  padding-bottom: 14px;
+}
+.quiet .process-timeline li::after {
+  background: var(--qu-line-strong);
+}
+.quiet :is(.process-timeline strong, .process-timeline-content, .record-summary > p) {
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.quiet .process-timeline time {
+  margin-top: 0;
+}
+.quiet .process-timeline-content {
+  margin-top: 4px;
+}
+.quiet .record-summary {
+  margin-top: 8px;
+}
+@media (min-width: 951px) {
+  .quiet .recruiting-layout {
+    grid-template-columns: minmax(0, 1fr) 260px;
+    grid-template-areas: "sheet margin";
+  }
+}
+@media (min-width: 1101px) {
+  .quiet .comparison-row-application {
+    grid-template-columns: 160px minmax(0, 1fr) 90px;
+  }
+  .quiet .comparison-row-sample {
+    grid-template-columns: 160px minmax(0, 1fr) 44px;
+  }
+  .quiet .comparison-columns {
+    grid-template-columns: 160px minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) 44px;
+  }
+}
+@media (max-width: 950px) {
+  .quiet .recruiting-layout {
+    gap: 20px;
+  }
+  .quiet .recruiting-margin {
+    padding: 14px 0 0;
+    border-top: 1px solid var(--qu-line-strong);
+    border-left: 0;
+  }
+}
+@media (max-width: 767px) {
+  .candidate-columns {
+    display: none;
+  }
+  .candidate-list {
+    margin-top: 14px;
+    border-top: 1px solid var(--qu-line-strong);
+  }
+  .candidate-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .candidate-row .candidate-summary {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+  .candidate-row .candidate-stage {
+    grid-row: 3;
+    grid-column: 1 / -1;
+  }
+  /* Touch targets grow back on phones. */
+  .quiet .group\/button {
+    min-height: 40px;
+  }
+  .quiet .comparison-filter .group\/button {
+    min-height: 32px;
+  }
+}
+
+/* Frame: brand, menu, top bar and dialogs */
+.quiet :is(h1, h2, h3, h4, [data-slot="dialog-title"], [data-slot="alert-dialog-title"]) {
+  font-weight: 600;
+}
+.quiet h1 {
+  font-size: 24px;
+  line-height: 1.25;
+}
+.quiet h2 {
+  font-size: 15px;
+  line-height: 1.4;
+}
+.quiet h3 {
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+.quiet :is(.brand, header a[aria-label="DoRoboty.ai — strona główna"]) {
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: normal;
+}
+.quiet .brand-mark,
+.quiet :is(.brand, header a) > span[aria-hidden="true"] {
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 5px;
+  background: var(--qu-ink);
+  color: #fff;
+}
+.quiet :is(.brand, header a) > span[aria-hidden="true"] svg {
+  width: 14px;
+  height: 14px;
+}
+.quiet header:has([aria-label="Główna nawigacja"]),
+.quiet footer,
+.quiet :is(.sidebar, .topbar, .mobile-header) {
+  background: var(--qu-bg);
+}
+.quiet header:has([aria-label="Główna nawigacja"]) > div {
+  height: 56px;
+}
+.quiet .topbar {
+  min-height: 44px;
+  font-size: 12px;
+}
+.quiet .main-content {
+  padding-top: 24px;
+}
+.quiet .page-heading {
+  padding-block: 0;
+  border-bottom: 0;
+}
+.quiet h2.text-3xl {
+  font-size: 22px;
+  line-height: 1.3;
+}
+.quiet .prototype-panel .group\/button {
+  align-self: flex-start;
+}
+.quiet .group\/button:is(.size-8, .size-10, .size-12, .size-14) {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+}
+.quiet .sidebar .workspace-label {
+  padding-block: 14px;
+}
+.quiet .workspace-avatar {
+  background: transparent;
+  border-radius: 5px;
+}
+.quiet .nav-link {
+  padding: 6px 10px;
+  margin-bottom: 2px;
+  border-radius: 5px;
+  font-size: 13px;
+  --control-hover-bg: transparent;
+  --control-hover-text: var(--qu-ink);
+}
+.quiet .nav-link:hover {
+  background: transparent;
+  color: var(--qu-ink);
+}
+.quiet :is(.nav-active, .nav-active:hover) {
+  background: var(--qu-line);
+  color: var(--qu-ink);
+  font-weight: 600;
+}
+.quiet :is([data-slot="dialog-content"], [data-slot="alert-dialog-content"]) {
+  border-color: var(--qu-line-strong);
+  background: #fff;
+}
+.quiet :is(.prototype-notice, .prototype-error, .error-message) {
+  padding: 8px 12px;
+  border: 1px solid var(--qu-ink);
+  border-radius: 5px;
+  background: transparent;
+}
+.quiet :is(.prototype-error, .error-message) {
+  font-weight: 600;
+}
+.quiet [data-slot="badge"] {
+  border-radius: 4px;
+  background: transparent;
+  color: var(--qu-mute);
+}
+
+/* Forms */
+.quiet .prototype-form {
+  gap: 14px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.quiet .field {
+  font-size: 12px;
+}
+.quiet :is([data-slot="select-trigger"], .native-select) {
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 1px solid var(--qu-mute);
+  border-radius: 5px;
+  background-color: transparent;
+  box-shadow: none;
+  font-size: 13.5px;
+}
+
+/* Public pages keep their composition and larger headings, without color blocks. */
+.quiet .home-intro > div {
+  padding-block: 40px;
+}
+.quiet .home-intro h1,
+.quiet .pp-intro-copy h1 {
+  font-size: 40px;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+.quiet .home-intro p {
+  font-size: 15px;
+}
+.quiet .pp-intro-copy h1 span::before {
+  display: none;
+}
+.quiet .pp-intro-copy p {
+  margin-top: 12px;
+  font-size: 13.5px;
+}
+.quiet .pp-intro-section {
+  border-bottom-color: var(--qu-line-strong);
+}
+.quiet .pp-intro-grid {
+  min-height: 200px;
+}
+/* The kit illustration stays, in neutral greys. */
+.quiet :is(.people-art, .pp-people-art, .pp-employer-copy > img) {
+  filter: grayscale(1);
+}
+.quiet .people-art {
+  max-width: 300px;
+}
+.quiet .pp-people-art {
+  height: 160px;
+}
+.quiet .pp-container {
+  font-size: 13.5px;
+}
+.quiet .pp-search-form {
+  padding: 4px;
+  border-color: var(--qu-mute);
+}
+.quiet .pp-search-field input,
+.quiet .pp-location-field select {
+  height: 38px;
+  font-size: 13.5px;
+}
+.quiet .pp-search-submit {
+  height: 38px;
+  min-height: 38px;
+}
+.quiet .pp-category-tabs {
+  gap: 8px;
+  padding-bottom: 16px;
+}
+.quiet .pp-category-tab {
+  min-height: 36px;
+  padding: 6px 12px;
+  border-color: var(--qu-line-strong);
+  font-size: 12px;
+}
+.quiet .pp-category-tab b {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.quiet .pp-category-tab.pp-selected {
+  border-color: var(--qu-ink);
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--qu-ink);
+  color: var(--qu-ink);
+  --control-hover-bg: transparent;
+  --control-hover-text: var(--qu-ink);
+}
+.quiet .pp-category-tab.pp-selected small {
+  color: var(--qu-mute);
+}
+.quiet .pp-category-count {
+  opacity: 1;
+}
+.quiet .pp-results-title h2 {
+  font-size: 18px;
+  letter-spacing: normal;
+}
+.quiet .pp-results-title > span {
+  min-height: 20px;
+  border-color: var(--qu-line-strong);
+}
+.quiet .pp-view-link {
+  padding: 2px 0;
+  border-radius: 0;
+  color: var(--qu-mute);
+}
+.quiet .pp-view-link[aria-current="page"] {
+  border-bottom: 1px solid var(--qu-ink);
+  background: transparent;
+  color: var(--qu-ink);
+  --control-hover-bg: transparent;
+  --control-hover-text: var(--qu-ink);
+}
+.quiet .pp-filter-panel {
+  border: 0;
+  border-radius: 0;
+}
+.quiet .pp-filter-heading {
+  padding: 0 0 10px;
+  border-bottom-color: var(--qu-line-strong);
+}
+.quiet .pp-filter-heading h2 {
+  font-size: 15px;
+  letter-spacing: normal;
+}
+.quiet .pp-filter-position .pp-filter-group {
+  padding: 14px 0 12px;
+}
+.quiet .pp-filter-group legend {
+  margin-bottom: 6px;
+}
+.quiet .pp-filter-group label {
+  min-height: 28px;
+}
+.quiet .pp-filter-group input[type="checkbox"] {
+  border-radius: 4px;
+}
+.quiet .pp-job-list {
+  gap: 0;
+  border-top: 1px solid var(--qu-line-strong);
+}
+.quiet .pp-job-card {
+  border: 0;
+  border-bottom: 1px solid var(--qu-line);
+  border-radius: 0;
+}
+.quiet .pp-job-card > [data-company-logo] {
+  width: 36px;
+  height: 36px;
+  margin: 14px 0 0;
+  border-color: var(--qu-line-strong);
+  border-radius: 5px;
+  font-size: 13px;
+}
+.quiet .pp-job-main {
+  padding-block: 12px;
+}
+.quiet .pp-job-main,
+.quiet .pp-offer-related .pp-job-main {
+  padding-left: 0;
+}
+.quiet .pp-job-card,
+.quiet .pp-offer-related .pp-job-card {
+  grid-template-columns: 50px minmax(0, 1fr) 210px;
+}
+.quiet .pp-job-topline {
+  margin-bottom: 2px;
+}
+.quiet .pp-job-category {
+  font-size: 11.5px;
+}
+.quiet .pp-job-title {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: normal;
+}
+.quiet .pp-job-facts {
+  margin-top: 4px;
+  font-size: 12px;
+}
+.quiet .pp-job-tags {
+  margin-top: 6px;
+}
+.quiet .pp-job-side {
+  gap: 6px;
+  padding: 12px 0 12px 16px;
+  border-left: 0;
+}
+.quiet .pp-job-side-top,
+.quiet .pp-salary-description {
+  font-size: 11.5px;
+}
+.quiet .pp-salary-tag {
+  padding: 0;
+  border-radius: 0;
+  font-size: 13.5px;
+  letter-spacing: normal;
+}
+.quiet .pp-filter-chip,
+.quiet .pp-page-button,
+.quiet .pp-empty-state,
+.quiet .pp-empty-mark {
+  border-color: var(--qu-line-strong);
+}
+.quiet .pp-page-button[aria-current="page"] {
+  border-color: var(--qu-ink);
+  background: transparent;
+  color: var(--qu-ink);
+}
+.quiet .pp-empty-state h3 {
+  font-size: 15px;
+  letter-spacing: normal;
+}
+.quiet .pp-empty-state p {
+  font-size: 13.5px;
+}
+.quiet .pp-dialog-heading {
+  padding: 16px 24px;
+  border-bottom-color: var(--qu-line-strong);
+}
+.quiet .pp-dialog-heading h2 {
+  font-size: 18px;
+  letter-spacing: normal;
+}
+.quiet .pp-filter-dialog-footer {
+  border-top-color: var(--qu-line-strong);
+}
+
+/* Offer */
+.quiet :is(.pp-offer-hero, .pp-offer-description, .pp-offer-employer) {
+  border: 0;
+  border-radius: 0;
+}
+.quiet .pp-offer-hero {
+  padding: 0;
+}
+.quiet .pp-offer-identity > [data-company-logo],
+.quiet .pp-offer-employer [data-company-logo],
+.quiet .application-company [data-company-logo] {
+  width: 40px;
+  height: 40px;
+  border-color: var(--qu-line-strong);
+  border-radius: 5px;
+}
+.quiet .pp-offer-company-link {
+  font-size: 13.5px;
+}
+.quiet .pp-offer-identity > div > p {
+  margin-top: 0;
+  font-size: 12px;
+}
+.quiet .pp-offer-category,
+.quiet .pp-offer-skill-row > span {
+  padding: 0 6px;
+  border-color: var(--qu-line-strong);
+  border-radius: 4px;
+  font-size: 12px;
+}
+.quiet .pp-offer-hero h1 {
+  margin: 16px 0 10px;
+  font-size: 30px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.quiet .pp-offer-key-facts {
+  gap: 6px 16px;
+  font-size: 13.5px;
+}
+.quiet .pp-offer-skill-row {
+  margin: 10px 0 14px;
+}
+.quiet .pp-offer-hero-bottom {
+  padding: 10px 0;
+  font-size: 12px;
+}
+.quiet .pp-offer-action-card {
+  border: 0;
+  border-left: 1px solid var(--qu-line);
+  border-radius: 0;
+}
+.quiet .pp-offer-pay {
+  padding: 0 0 14px 22px;
+  border-bottom: 0;
+}
+.quiet .pp-offer-eyebrow {
+  margin-bottom: 4px;
+}
+.quiet .pp-offer-pay .pp-salary-tag,
+.quiet .application-pay .pp-salary-tag {
+  padding: 0;
+  font-size: 18px;
+  line-height: 1.4;
+  letter-spacing: normal;
+}
+.quiet .pp-offer-pay .pp-salary-missing {
+  font-size: 15px;
+}
+.quiet .pp-offer-pay .pp-salary-description {
+  margin-top: 2px;
+}
+.quiet .pp-offer-terms {
+  gap: 8px;
+  padding: 14px 0 14px 22px;
+}
+.quiet .pp-offer-actions {
+  padding: 0 0 0 22px;
+}
+.quiet .pp-offer-actions > :is(a, button) {
+  min-height: 34px;
+  font-size: 13px;
+}
+.quiet .pp-offer-actions > p {
+  font-size: 11.5px;
+}
+.quiet .pp-offer-section-nav {
+  gap: 16px;
+  padding: 0;
+  border-bottom-color: var(--qu-line-strong);
+}
+.quiet .pp-offer-section-nav a {
+  padding: 8px 0;
+}
+.quiet .pp-offer-reading {
+  padding: 16px 0;
+}
+.quiet .pp-offer-section h2,
+.quiet .pp-employer-top h2,
+.quiet .pp-offer-related-heading h2 {
+  margin-bottom: 8px;
+  font-size: 18px;
+  line-height: 1.3;
+  letter-spacing: normal;
+}
+.quiet .pp-offer-section h3,
+.quiet .pp-offer-section [data-job-description] h3 {
+  margin: 18px 0 6px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: normal;
+}
+.quiet .pp-offer-section p,
+.quiet .pp-employer-copy > div > p {
+  max-width: 75ch;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--qu-ink);
+}
+.quiet .pp-offer-section + .pp-offer-section {
+  margin-top: 20px;
+  padding-top: 18px;
+}
+.quiet .pp-offer-employer {
+  padding: 16px 0;
+  border-top: 1px solid var(--qu-line-strong);
+}
+.quiet .pp-employer-copy {
+  margin-top: 12px;
+}
+.quiet .pp-offer-related-heading {
+  margin-bottom: 14px;
+}
+
+/* Application form */
+.quiet .application-header {
+  margin: 14px 0 20px;
+}
+.quiet .application-header h1 {
+  font-size: 24px;
+  line-height: 1.25;
+  letter-spacing: normal;
+}
+.quiet .application-header p {
+  margin-top: 2px;
+  font-size: 13.5px;
+}
+.quiet .application-layout {
+  gap: 40px;
+}
+.quiet .application-layout > * {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.quiet .application-offer {
+  padding-right: 22px;
+  border-right: 1px solid var(--qu-line);
+}
+.quiet .application-offer h2 {
+  margin-bottom: 4px;
+  font-size: 15px;
+  letter-spacing: normal;
+}
+.quiet .application-eyebrow {
+  margin-bottom: 10px;
+}
+.quiet .application-company {
+  margin-bottom: 10px;
+  font-size: 13.5px;
+}
+.quiet .application-pay {
+  margin-top: 12px;
+}
+.quiet .application-offer-facts {
+  gap: 8px;
+  margin-top: 14px;
+  padding-block: 12px;
+}
+.quiet .application-offer-summary,
+.quiet .application-description [data-job-description] {
+  margin-top: 12px;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.quiet .application-description {
+  margin-top: 6px;
+}
+.quiet .application-description summary:hover {
+  background: transparent;
+}
+.quiet .application-description [data-job-description] h3 {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.quiet .application-form-intro {
+  padding-bottom: 14px;
+}
+.quiet .application-form-intro h2 {
+  margin-bottom: 2px;
+}
+.quiet .application-form-section {
+  padding-block: 16px;
+}
+.quiet .application-form-section h3 {
+  margin-bottom: 2px;
+  font-size: 13.5px;
+}
+.quiet .application-answer .field > span,
+.quiet .work-sample-question > label {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.quiet .application-answer textarea {
+  min-height: 110px;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.quiet .work-sample-question textarea {
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.quiet .work-sample-form {
+  gap: 14px;
+}
+/* The one filled action: it sends something. */
+.quiet .application-actions .application-send {
+  background: var(--qu-accent);
+  color: #fff;
+}
+.quiet .application-actions .application-send:hover {
+  background: #3d47ab;
+}
+.quiet .application-actions .application-send:disabled {
+  border-color: var(--qu-line-strong);
+  background: transparent;
+  color: var(--qu-mute);
+}
+@media (max-width: 850px) {
+  .quiet .application-offer {
+    padding: 0 0 16px;
+    border-right: 0;
+    border-bottom: 1px solid var(--qu-line-strong);
+  }
+  .quiet .application-layout {
+    gap: 20px;
+  }
+}
+@media (max-width: 700px) {
+  .quiet .pp-offer-action-card {
+    border-top: 1px solid var(--qu-line-strong);
+    border-left: 0;
+  }
+  .quiet .pp-offer-pay {
+    padding: 14px 0 0;
+  }
+  .quiet .pp-offer-terms {
+    padding-left: 0;
+  }
+  .quiet .pp-offer-actions {
+    padding-left: 0;
+  }
+}
+@media (max-width: 600px) {
+  .quiet .home-intro h1,
+  .quiet .pp-intro-copy h1 {
+    font-size: 30px;
+  }
+  .quiet .pp-people-art {
+    height: 90px;
+  }
+  .quiet .pp-job-card,
+  .quiet .pp-offer-related .pp-job-card {
+    grid-template-columns: 46px minmax(0, 1fr);
+  }
+  .quiet .pp-job-side {
+    padding: 0 0 12px 46px;
+    border-top: 0;
+  }
+  .quiet .pp-offer-actions > :is(a, button) {
+    min-height: 44px;
+  }
+}
+@media (max-width: 767px) {
+  .quiet .group\/button:is(.size-8, .size-10, .size-12, .size-14) {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* The filter button shares a line with the sort label on narrow screens. */
+@media (max-width: 850px) {
+  .quiet .pp-filter-position {
+    top: 68px;
+  }
+  .quiet .pp-results-heading {
+    margin-bottom: 60px;
+  }
+}
+@media (max-width: 600px) {
+  .quiet .pp-filter-position {
+    top: 62px;
+  }
+  .quiet .pp-results-heading {
+    margin-bottom: 20px;
+  }
+  .quiet .pp-results-controls {
+    min-height: 40px;
+  }
+  .quiet .pp-sort-label {
+    margin-left: 96px;
+  }
+}
