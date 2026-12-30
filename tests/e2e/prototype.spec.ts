@@ -356,7 +356,8 @@ for (const width of [1440, 375]) {
       generated: "Dawna propozycja AI, która nie jest zatwierdzoną odpowiedzią",
       answer: "Zapisana wcześniej odpowiedź kandydata do dalszej edycji.",
     };
-    legacy.drafts.push(draft);
+    // Replaces the prepared draft of the current scenario.
+    legacy.drafts = [draft];
     await choose(page, "Anna Kowalska");
     await page.goto("/#/app/settings");
     await page.getByLabel("Importuj plik scenariusza").setInputFiles({
@@ -370,7 +371,7 @@ for (const width of [1440, 375]) {
     const form = page.locator("main form");
     const answer = page.getByLabel("Dlaczego pasujesz do tej roli?");
     await expect(answer).toHaveValue(draft.answer);
-    await expect(form.getByRole("textbox")).toHaveCount(1);
+    await expect(form.getByRole("textbox")).toHaveCount(4);
     await expect(page.getByLabel("Twoje notatki do aplikacji (opcjonalnie)")).toHaveCount(0);
     await expect(page.getByRole("button", { name: "Przygotuj propozycję z AI" })).toHaveCount(0);
     await expect(page.getByRole("button", { name: "Użyj propozycji" })).toHaveCount(0);
@@ -389,6 +390,14 @@ for (const width of [1440, 375]) {
       ),
     ).toBe(true);
     await answer.focus();
+    for (const label of [
+      "Co było do zrobienia?",
+      "Co zrobiłeś(-aś) samodzielnie?",
+      "Co się zmieniło?",
+    ]) {
+      await page.keyboard.press("Tab");
+      await expect(page.getByLabel(label)).toBeFocused();
+    }
     await page.keyboard.press("Tab");
     await expect(page.getByRole("checkbox")).toBeFocused();
     await page.keyboard.press("Tab");
@@ -397,6 +406,14 @@ for (const width of [1440, 375]) {
     await expect(page.getByRole("button", { name: "Zapisz szkic", exact: true })).toBeFocused();
     const editedAnswer = "Moja poprawiona odpowiedź opisuje doświadczenie potrzebne w tej roli.";
     await answer.fill(editedAnswer);
+    for (const label of [
+      "Co było do zrobienia?",
+      "Co zrobiłeś(-aś) samodzielnie?",
+      "Co się zmieniło?",
+    ]) {
+      await page.keyboard.press("Tab");
+      await expect(page.getByLabel(label)).toBeFocused();
+    }
     await page.keyboard.press("Tab");
     await page.keyboard.press("Tab");
     await page.keyboard.press("Tab");
@@ -418,6 +435,14 @@ for (const width of [1440, 375]) {
       fullPage: true,
     });
     await answer.focus();
+    for (const label of [
+      "Co było do zrobienia?",
+      "Co zrobiłeś(-aś) samodzielnie?",
+      "Co się zmieniło?",
+    ]) {
+      await page.keyboard.press("Tab");
+      await expect(page.getByLabel(label)).toBeFocused();
+    }
     await page.keyboard.press("Tab");
     await page.keyboard.press("Space");
     await page.keyboard.press("Tab");

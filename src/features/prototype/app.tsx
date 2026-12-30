@@ -1,4 +1,5 @@
 import { HashRouter, Routes, Route, Navigate } from "react-router";
+import { ComparisonPage } from "./comparison";
 import { PrototypeProvider } from "./store";
 import { Shell, NotFound } from "./shell";
 import HomePage from "./home";
@@ -82,6 +83,14 @@ function AppRoutes() {
           element={
             <RequireRole role="candidate">
               <ApplicationDetail />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="app/porownanie/:jobId"
+          element={
+            <RequireRole role="employer">
+              <ComparisonPage />
             </RequireRole>
           }
         />

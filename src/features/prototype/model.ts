@@ -1,5 +1,6 @@
 import { z } from "zod";
 import marketplace from "./data/marketplace.json" with { type: "json" };
+import applicants from "./data/applicants.json" with { type: "json" };
 import people from "./data/people.json" with { type: "json" };
 import type { JobWithCompany } from "@/features/jobs/types";
 
@@ -72,6 +73,8 @@ const personSchema = profileSchema.extend({
   cv: text,
   exampleScore: z.number().int().min(0).max(100),
   exampleSummary: text,
+  /** Prepared applicant for the comparison scenario; not offered in the person picker. */
+  supporting: z.boolean().optional(),
 });
 export const stages = [
   "submitted",
@@ -104,6 +107,33 @@ export const nextStages: Record<Stage, Stage[]> = {
   withdrawn: [],
   hired: [],
 };
+export const SHORTLIST_SIZE = 5;
+export const MAX_REASON_LENGTH = 200;
+export const terminalStages: readonly Stage[] = ["rejected", "withdrawn", "hired"];
+/** Each answer is optional; a given one needs the minimum length. */
+const sampleAnswer = z
+  .string()
+  .trim()
+  .max(2000)
+  .refine((value) => !value || value.length >= MIN_APPLICATION_ANSWER_LENGTH);
+export const workSampleSchema = z
+  .object({ task: sampleAnswer, ownPart: sampleAnswer, result: sampleAnswer })
+  .refine((value) => Object.values(value).some(Boolean));
+export type WorkSample = z.infer<typeof workSampleSchema>;
+export const workSampleQuestions: { key: keyof WorkSample; label: string; short: string }[] = [
+  { key: "task", label: "Co było do zrobienia?", short: "Co było do zrobienia" },
+  { key: "ownPart", label: "Co zrobiłeś(-aś) samodzielnie?", short: "Co zrobił(a) samodzielnie" },
+  { key: "result", label: "Co się zmieniło?", short: "Co się zmieniło" },
+];
+export const answeredCount = (sample?: WorkSample) =>
+  workSampleQuestions.filter(({ key }) => sample?.[key]).length;
+const shortlistSchema = z.object({
+  jobId: id,
+  first: z.array(id).min(1).max(SHORTLIST_SIZE),
+  second: z.array(id).max(SHORTLIST_SIZE),
+  // Optional recruiter reason per person in the second choice.
+  reasons: z.record(id, z.string().trim().max(MAX_REASON_LENGTH)).default({}),
+});
 const applicationSchema = z.object({
   id,
   candidateId: id,
@@ -118,17 +148,20 @@ const applicationSchema = z.object({
   score: z.number().int().min(0).max(100),
   summary: text,
   stage: z.enum(stages),
+  workSample: workSampleSchema.optional(),
   events: z
     .array(z.object({ stage: z.enum(stages), at: z.iso.datetime(), note: text }))
     .min(1)
     .max(30),
 });
+const draftSample = z.string().max(2000);
 const draftSchema = z.object({
   candidateId: id,
   jobId: id,
   notes: text,
   generated: text,
   answer: text,
+  workSample: z.object({ task: draftSample, ownPart: draftSample, result: draftSample }).optional(),
 });
 export const stateSchema = z
   .object({
@@ -140,6 +173,8 @@ export const stateSchema = z
     applications: z.array(applicationSchema).max(2000),
     saved: z.array(z.object({ candidateId: id, jobId: id })).max(5000),
     drafts: z.array(draftSchema).max(1000),
+    // Absent in version-1 saves created before the comparison existed.
+    shortlists: z.array(shortlistSchema).max(1000).default([]),
   })
   .superRefine((s, ctx) => {
     const problem = (message: string) => ctx.addIssue({ code: "custom", message });
@@ -184,6 +219,16 @@ export const stateSchema = z
         if (after.at < before.at) problem("Invalid event order");
       }
     }
+    if (new Set(s.shortlists.map((x) => x.jobId)).size !== s.shortlists.length)
+      problem("Duplicate shortlist");
+    const applicationJobs = new Map(s.applications.map((a) => [a.id, a.jobId]));
+    for (const list of s.shortlists)
+      for (const round of [list.first, list.second])
+        if (
+          new Set(round).size !== round.length ||
+          round.some((applicationId) => applicationJobs.get(applicationId) !== list.jobId)
+        )
+          problem("Invalid shortlist reference");
     for (const list of [s.saved, s.drafts]) {
       const pairs = new Set<string>();
       for (const item of list) {
@@ -201,17 +246,33 @@ export type Action =
   | { type: "select_person"; id: string | null }
   | { type: "profile"; value: z.infer<typeof profileSchema> }
   | { type: "toggle_saved"; jobId: string }
-  | { type: "draft"; jobId: string; notes: string; generated: string; answer: string }
+  | {
+      type: "draft";
+      jobId: string;
+      notes: string;
+      generated: string;
+      answer: string;
+      workSample?: WorkSample;
+    }
   | {
       type: "submit";
       jobId: string;
       notes: string;
       generated: string;
       answer: string;
+      workSample?: WorkSample;
       consent: boolean;
     }
   | { type: "stage"; applicationId: string; stage: Stage; note: string }
   | { type: "withdraw"; applicationId: string }
+  | {
+      type: "shortlist";
+      jobId: string;
+      round: "first" | "second";
+      applicationIds: string[];
+      reasons?: Record<string, string>;
+    }
+  | { type: "reset_shortlist"; jobId: string }
   | { type: "publish"; job: z.infer<typeof jobSchema> }
   | { type: "company"; name: string; description: string };
 
@@ -220,7 +281,7 @@ export function initialState(): State {
     version: 1,
     activePersonId: null,
     ...marketplace,
-    people,
+    people: [...people, ...applicants.map((x) => x.person)],
     applications: [],
     saved: [],
     drafts: [],
@@ -242,7 +303,47 @@ export function initialState(): State {
     score: bob.exampleScore,
     summary: bob.exampleSummary,
     stage: "submitted",
-    events: [{ stage: "submitted", at: "2026-11-02T09:00:00.000Z", note: "" }],
+    workSample: {
+      task: "Klienci czekali na odpowiedź średnio dwa dni, bo zgłoszenia ręcznie rozdzielała jedna osoba.",
+      ownPart:
+        "Poprowadziłem warsztaty z zespołem obsługi i spisałem reguły podziału zgłoszeń. O zakresie zdecydował mój przełożony, a reguły w systemie ustawili programiści.",
+      result: "Czas odpowiedzi skrócił się o 25%. Nietypowe zgłoszenia nadal rozdzielała osoba.",
+    },
+    events: [{ stage: "submitted", at: "2026-09-28T09:20:00.000Z", note: "" }],
+  });
+  for (const { person, submittedAt, answer, workSample } of applicants)
+    state.applications.push({
+      id: person.id.replace("candidate-", "application-"),
+      candidateId: person.id,
+      jobId: job.id,
+      companyId: job.companyId,
+      jobTitle: job.title,
+      candidateName: person.name,
+      cv: person.cv,
+      answer,
+      sourceNotes: "",
+      generatedAnswer: "",
+      score: person.exampleScore,
+      summary: person.exampleSummary,
+      stage: "submitted",
+      workSample,
+      events: [{ stage: "submitted", at: submittedAt, note: "" }],
+    });
+  // Prepared so the walkthrough starts from a realistic application the user can still edit.
+  state.drafts.push({
+    candidateId: "candidate-anna",
+    jobId: job.id,
+    notes: "",
+    generated: "",
+    answer:
+      "Od 2022 roku rozwijam narzędzia dla zespołów operacyjnych. Ostatnio wdrożyłam asystenta, który podpowiada odpowiedzi na zgłoszenia. Szukam roli, w której poprowadzę taki produkt od rozmów z użytkownikami do wdrożenia.",
+    workSample: {
+      task: "Konsultanci szukali odpowiedzi na powtarzalne zgłoszenia w czterech różnych miejscach. Obsługa jednego trwała średnio 10 minut.",
+      ownPart:
+        "Rozmawiałam z 18 konsultantami i wybrałam trzy typy zgłoszeń na start. Zdecydowałam, że asystent tylko podpowiada odpowiedź, a wysyła ją człowiek. Model i integrację przygotowali inżynierowie.",
+      result:
+        "Obsługa tych zgłoszeń trwa około 7 minut, czyli o 30% krócej. Przy reklamacjach podpowiedzi były zbyt ogólne, więc je wyłączyliśmy.",
+    },
   });
   return stateSchema.parse(state);
 }
@@ -251,6 +352,12 @@ export function publishedJobs(state: State): JobWithCompany[] {
     .filter((x) => x.publicationStatus === "published")
     .map((job) => ({ ...job, company: state.companies.find((x) => x.id === job.companyId)! }))
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+}
+/** Open applications for one offer, oldest first. Deliberately not ordered by score. */
+export function comparableApplications(state: State, jobId: string) {
+  return state.applications
+    .filter((x) => x.jobId === jobId && !terminalStages.includes(x.stage))
+    .sort((a, b) => a.events[0].at.localeCompare(b.events[0].at));
 }
 export function currentPerson(state: State) {
   return state.people.find((x) => x.id === state.activePersonId);
@@ -313,6 +420,7 @@ export function transition(
         score: p.exampleScore,
         summary: p.exampleSummary,
         stage: "submitted",
+        workSample: action.workSample,
         events: [{ stage: "submitted", at: now, note: "" }],
       }),
     );
@@ -335,6 +443,31 @@ export function transition(
     }
     application.stage = stage;
     application.events.push({ stage, at: now, note: action.type === "stage" ? action.note : "" });
+  } else if (action.type === "shortlist" || action.type === "reset_shortlist") {
+    const p = employer();
+    if (!s.jobs.some((x) => x.id === action.jobId && x.companyId === p.companyId))
+      fail("Wybierz ofertę własnej firmy.");
+    const saved = s.shortlists.find((x) => x.jobId === action.jobId);
+    if (action.type === "reset_shortlist")
+      s.shortlists = s.shortlists.filter((x) => x.jobId !== action.jobId);
+    else {
+      const open = comparableApplications(s, action.jobId).map((x) => x.id);
+      const chosen = new Set(action.applicationIds);
+      const size = Math.min(SHORTLIST_SIZE, open.length);
+      if (!chosen.size || chosen.size > size || [...chosen].some((x) => !open.includes(x)))
+        fail(`Wybierz co najmniej jedną osobę, najwyżej ${size}.`);
+      if (action.round === "first") {
+        if (saved) fail("Pierwszy wybór jest już zapisany.");
+        s.shortlists.push({ jobId: action.jobId, first: [...chosen], second: [], reasons: {} });
+      } else {
+        if (!saved) return fail("Najpierw zapisz pierwszy wybór.");
+        if (saved.second.length) fail("Drugi wybór jest już zapisany.");
+        saved.second = [...chosen];
+        saved.reasons = Object.fromEntries(
+          Object.entries(action.reasons ?? {}).filter(([key, x]) => chosen.has(key) && x.trim()),
+        );
+      }
+    }
   } else if (action.type === "publish") {
     const p = employer();
     const job = jobSchema.parse(action.job);

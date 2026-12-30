@@ -1,0 +1,1111 @@
+[
+  {
+    "person": {
+      "id": "candidate-beata-kruk",
+      "role": "candidate",
+      "name": "Beata Kruk",
+      "headline": "Product Owner · AI",
+      "bio": "",
+      "location": "Gdańsk",
+      "cv": "Beata Kruk — Product Owner · AI\nOstatnie lata pracy: automatyzacja obsługi klienta.",
+      "exampleScore": 89,
+      "exampleSummary": "Doświadczenie: automatyzacja obsługi klienta. Warto dopytać o własny udział.",
+      "supporting": true
+    },
+    "submittedAt": "2026-09-28T09:40:00.000Z",
+    "answer": "Z sukcesem prowadziłam inicjatywy AI od pomysłu do wdrożenia. Łączę biznes, technologię i potrzeby użytkowników. Moje ostatnie projekty: automatyzacja obsługi klienta.",
+    "workSample": {
+      "task": "Celem było podniesienie jakości obsługi klienta dzięki rozwiązaniom AI.",
+      "ownPart": "Zarządzałam backlogiem i wspierałam zespół w dostarczaniu wartości.",
+      "result": "Satysfakcja klientów zauważalnie wzrosła."
+    }
+  },
+  {
+    "person": {
+      "id": "candidate-wiktor-zak",
+      "role": "candidate",
+      "name": "Wiktor Żak",
+      "headline": "Business Analyst · AI",
+      "bio": "",
+      "location": "Gdańsk",
+      "cv": "Wiktor Żak — Business Analyst · AI\nOstatnie lata pracy: analiza procesów.",
+      "exampleScore": 76,
+      "exampleSummary": "Doświadczenie: analiza procesów. Warto dopytać o własny udział.",
+      "supporting": true
+    },
+    "submittedAt": "2026-09-28T11:02:00.000Z",
+    "answer": "Mam doświadczenie w discovery, ustalaniu priorytetów i wdrażaniu AI. Szukam roli, w której dalej rozwinę te umiejętności. Moje ostatnie projekty: analiza procesów."
+  },
+  {
+    "person": {
+      "id": "candidate-ryszard-kaleta",
+      "role": "candidate",
+      "name": "Ryszard Kaleta",
+      "headline": "Kierownik zmiany",
+      "bio": "",
+      "location": "Bydgoszcz",
+      "cv": "Ryszard Kaleta — Kierownik zmiany\nOstatnie lata pracy: produkcja.",
+      "exampleScore": 66,
+      "exampleSummary": "Doświadczenie: produkcja. Warto dopytać o własny udział.",
+      "supporting": true
+    },
+    "submittedAt": "2026-09-28T12:24:00.000Z",
+    "answer": "Skutecznie łączę analizę danych z rozmowami z użytkownikami. Prowadzę projekty od potrzeby do działającego rozwiązania. Moje ostatnie projekty: produkcja.",
+    "workSample": {
+      "task": "Przestoje maszyn zapisywano na papierze i nikt nie znał głównej przyczyny.",
+      "ownPart": "Przez miesiąc sam zapisywałem przyczyny w arkuszu i z mechanikami ustaliłem osiem kategorii. Na tej podstawie wybraliśmy jedną linię do prognozowania awarii.",
+      "result": "Przestoje na tej linii spadły z 9 do 6 godzin tygodniowo. Prognoza częściowo się myli, więc decyduje mechanik."
+    }
+  },
+  {
+    "person": {
+      "id": "candidate-ewa",
+      "role": "candidate",
+      "name": "Ewa Lis",
+      "headline": "Product Manager · fintech",
+      "bio": "",
+      "location": "Warszawa",
+      "cv": "Ewa Lis — Product Manager\n2020–2026: rozwój produktów dla zespołów finansowych. Automatyzacja obiegu faktur, praca z danymi i wdrożenia u klientów B2B.",
+      "exampleScore": 91,
+      "exampleSummary": "Szerokie doświadczenie w produktach finansowych i automatyzacji. Warto dopytać o własny udział w projektach.",
+      "supporting": true
+    },
+    "submittedAt": "2026-09-28T13:46:00.000Z",
+    "answer": "Łączę perspektywę biznesu, technologii i użytkownika. Prowadziłam inicjatywy AI od discovery do wdrożenia, usprawniając procesy finansowe i współpracę zespołów.",
+    "workSample": {
+      "task": "Celem było kompleksowe usprawnienie obiegu faktur z wykorzystaniem AI i podniesienie efektywności zespołów finansowych.",
+      "ownPart": "Jako zespół przeprowadziliśmy discovery, zdefiniowaliśmy strategię i dostarczyliśmy rozwiązanie. Aktywnie wspierałam współpracę między działami na każdym etapie.",
+      "result": "Efektywność wzrosła o 40%, a rozwiązanie spotkało się z bardzo dobrym przyjęciem użytkowników."
+    }
+  },
+  {
+    "person": {
+      "id": "candidate-filip-cieslak",
+      "role": "candidate",
+      "name": "Filip Cieślak",
+      "headline": "Innovation Manager",
+      "bio": "",
+      "location": "Kraków",
+      "cv": "Filip Cieślak — Innovation Manager\nOstatnie lata pracy: programy innowacji.",
+      "exampleScore": 82,
+      "exampleSummary": "Doświadczenie: programy innowacji. Warto dopytać o własny udział.",
+      "supporting": true
+    },
+    "submittedAt": "2026-09-28T14:45:00.000Z",
+    "answer": "Z sukcesem prowadziłem inicjatywy AI od pomysłu do wdrożenia. Łączę biznes, technologię i potrzeby użytkowników. Moje ostatnie projekty: programy innowacji.",
+    "workSample": {
+      "task": "Mieliśmy znaleźć najlepsze zastosowania generatywnej AI w firmie.",
+      "ownPart": "Prowadziłem warsztaty kreatywne i przygotowałem prezentacje dla zarządu.",
+      "result": "Powstała mapa 40 zastosowań AI."
+    }
+  },
+  {
+    "person": {
+      "id": "candidate-lidia-pawlik",
+      "role": "candidate",
+      "name": "Lidia Pawlik",
+      "headline": "Service Designer",
+      "bio": "",
+      "location": "Łódź",
+      "cv": "Lidia Pawlik — Service Designer\nOstatnie lata pracy: projektowanie usług.",
+      "exampleScore": 75,
+      "exampleSummary": "Doświadczenie: projektowanie usług. Warto dopytać o własny udział.",
+      "supporting": true
+    },
+    "submittedAt": "2026-09-28T16:07:00.000Z",
+    "answer": "Mam doświadczenie w discovery, ustalaniu priorytetów i wdrażaniu AI. Szukam roli, w której dalej rozwinę te umiejętności. Moje ostatnie projekty: projektowanie usług.",
+    "workSample": {
+      "task": "Proces zgłaszania awarii był niejasny dla mieszkańców i pracowników.",
+      "ownPart": "Narysowałam mapę procesu i poprowadziłam dwa warsztaty.",
+      "result": ""
+    }
+  },
+  {
+    "person": {
+      "id": "candidate-gabriela-holub",
+      "role": "candidate",
+      "name": "Gabriela Hołub",
+      "headline": "Asystentka zarządu",
+      "bio": "",
+      "location": "Warszawa",
+      "cv": "Gabriela Hołub — Asystentka zarządu\nOstatnie lata pracy: organizacja pracy biura.",
+      "exampleScore": 60,
+      "exampleSummary": "Doświadczenie: organizacja pracy biura. Warto dopytać o własny udział.",
+      "supporting": true
+    },
+    "submittedAt": "2026-09-28T17:29:00.000Z",
+    "answer": "Skutecznie łączę analizę danych z rozmowami z użytkownikami. Prowadzę projekty od potrzeby do działającego rozwiązania. Moje ostatnie projekty: organizacja pracy biura."
+  },
+  {
+    "person": {
+      "id": "candidate-weronika-bober",
+      "role": "candidate",
+      "name": "Weronika Bober",
+      "headline": "Analityczka produktu",
+      "bio": "",
+      "location": "Gdynia",
+      "cv": "Weronika Bober — Analityczka produktu\nOstatnie lata pracy: analityka zachowań użytkowników.",
+      "exampleScore": 79,
+      "exampleSummary": "Doświadczenie: analityka zachowań użytkowników. Warto dopytać o własny udział.",
+      "supporting": true
+    },
+    "submittedAt": "2026-09-28T18:28:00.000Z",
+    "answer": "Z sukcesem prowadziłam inicjatywy AI od pomysłu do wdrożenia. Łączę biznes, technologię i potrzeby użytkowników. Moje ostatnie projekty: analityka zachowań użytkowników."
+  },
+  {
+    "person": {
+      "id": "candidate-jacek-bury",
+      "role": "candidate",
+      "name": "Jacek Bury",
+      "headline": "Scrum Master",
+      "bio": "",
+      "location": "Wrocław",
+      "cv": "Jacek Bury — Scrum Master\nOstatnie lata pracy: zespoły programistyczne.",
+      "exampleScore": 70,
+      "exampleSummary": "Doświadczenie: zespoły programistyczne. Warto dopytać o własny udział.",
+      "supporting": true
+    },
+    "submittedAt": "2026-09-28T19:50:00.000Z",
+    "answer": "Mam doświadczenie w discovery, ustalaniu priorytetów i wdrażaniu AI. Szukam roli, w której dalej rozwinę te umiejętności. Moje ostatnie projekty: zespoły programistyczne.",
+    "workSample": {
+      "task": "Zespół AI potrzebował lepszej organizacji pracy.",
+      "ownPart": "Prowadziłem spotkania i usuwałem przeszkody.",
+      "result": "Zespół dowoził więcej zadań w sprincie."
+    }
+  },
+  {
+    "person": {
+      "id": "candidate-sylwia-dudek",
+      "role": "candidate",
+      "name": "Sylwia Dudek",
+      "headline": "Senior Product Manager · AI",
+      "bio": "",
+      "location": "Kraków",
+      "cv": "Sylwia Dudek — Senior Product Manager · AI\nOstatnie lata pracy: produkty AI dla handlu.",
+      "exampleScore": 95,
+      "exampleSummary": "Doświadczenie: produkty AI dla handlu. Warto dopytać o własny udział.",
+      "supporting": true
+    },
+    "submittedAt": "2026-09-29T06:17:00.000Z",
+    "answer": "Usprawniałam procesy z wykorzystaniem AI i dbałam o realną wartość dla użytkowników. Chętnie wniosę to doświadczenie do zespołu. Moje ostatnie projekty: produkty AI dla handlu.",
+    "workSample": {
+      "task": "Firma potrzebowała nowoczesnego podejścia do AI, które wesprze jej strategię wzrostu.",
+      "ownPart": "Koordynowałam prace wielu zespołów i dbałam o spójną wizję produktu na każdym etapie.",
+      "result": "Projekt zakończył się sukcesem i został wysoko oceniony przez zarząd."
+    }
+  },
+  {
+    "person": {
+      "id": "candidate-pawel",
+      "role": "candidate",
+      "name": "Paweł Wrona",
+      "headline": "Product Manager · SaaS",
+      "bio": "",
+      "location": "Gdańsk",
+      "cv": "Paweł Wrona — Product Manager\n2021–2026: narzędzia SaaS dla księgowości. Discovery, eksperymenty i wdrożenie rozpoznawania dokumentów.",
+      "exampleScore": 88,
+      "exampleSummary": "Doświadczenie w narzędziach dla księgowości i rozpoznawaniu dokumentów. Warto omówić sposób pomiaru jakości.",
+      "supporting": true
+    },
+    "submittedAt": "2026-09-29T07:16:00.000Z",
+    "answer": "Od lat rozwijam produkty wykorzystujące AI. Skutecznie prowadzę discovery, ustalam priorytety i dowożę mierzalne wdrożenia dla zespołów operacyjnych.",
+    "workSample": {
+      "task": "Klienci, czyli biura rachunkowe, ręcznie przepisywali dane z faktur. Mieliśmy sprawdzić, czy automatyczny odczyt ma sens.",
+      "ownPart": "Rozmawiałem z dziewięcioma księgowymi i zebrałem 200 faktur do testu. Z inżynierami porównałem koszt i błędy dwóch modeli. Zdecydowałem, że na początek pomijamy faktury odręczne, a kwoty zawsze zatwierdza człowiek.",
+      "result": "Po wdrożeniu wpisanie faktury trwało średnio 1,5 minuty zamiast 4. Co dziesiąta nadal wymagała poprawki."
+    }
+  },
+  {
+    "person": {
+      "id": "candidate-marcin-duda",
+      "role": "candidate",
+      "name": "Marcin Duda",
+      "headline": "AI Project Manager",
+      "bio": "",
+      "location": "Warszawa",
+      "cv": "Marcin Duda — AI Project Manager\nOstatnie lata pracy: projekty AI w administracji.",
+      "exampleScore": 77,
+      "exampleSummary": "Doświadczenie: projekty AI w administracji. Warto dopytać o własny udział.",
+      "supporting": true
+    },
+    "submittedAt": "2026-09-29T08:38:00.000Z",
+    "answer": "Z sukcesem prowadziłem inicjatywy AI od pomysłu do wdrożenia. Łączę biznes, technologię i potrzeby użytkowników. Moje ostatnie projekty: projekty AI w administracji.",
+    "workSample": {
+      "task": "Urząd chciał usprawnić odpowiadanie na pisma mieszkańców.",
+      "ownPart": "Koordynowałem dostawców i odbiory kolejnych etapów prac.",
+      "result": ""
+    }
+  },
+  {
+    "person": {
+      "id": "candidate-bozena-flis",
+      "role": "candidate",
+      "name": "Bożena Flis",
+      "headline": "Kierowniczka obsługi klienta",
+      "bio": "",
+      "location": "Łódź",
+      "cv": "Bożena Flis — Kierowniczka obsługi klienta\nOstatnie lata pracy: obsługa klienta.",
+      "exampleScore": 67,
+      "exampleSummary": "Doświadczenie: obsługa klienta. Warto dopytać o własny udział.",
+      "supporting": true
+    },
+    "submittedAt": "2026-09-29T10:00:00.000Z",
+    "answer": "Mam doświadczenie w discovery, ustalaniu priorytetów i wdrażaniu AI. Szukam roli, w której dalej rozwinę te umiejętności. Moje ostatnie projekty: obsługa klienta.",
+    "workSample": {
+      "task": "Konsultantki odpowiadały na te same pytania o zwroty, około 60 dziennie.",
+      "ownPart": "Zebrałam pytania z dwóch tygodni i napisałam odpowiedzi, na których działa bot. Zdecydowałam, że bot nie rozmawia o uszkodzonych paczkach.",
+      "result": "Bot zamyka około 40% pytań o zwroty. Część klientów i tak dzwoni."
+    }
+  },
+  {
+    "person": {
+      "id": "candidate-lukasz-sikora",
+      "role": "candidate",
+      "name": "Łukasz Sikora",
+      "headline": "Product Manager · SaaS",
+      "bio": "",
+      "location": "Katowice",
+      "cv": "Łukasz Sikora — Product Manager · SaaS\nOstatnie lata pracy: narzędzia SaaS dla kadr.",
+      "exampleScore": 87,
+      "exampleSummary": "Doświadczenie: narzędzia SaaS dla kadr. Warto dopytać o własny udział.",
+      "supporting": true
+    },
+    "submittedAt": "2026-09-29T11:22:00.000Z",
+    "answer": "Usprawniałem procesy z wykorzystaniem AI i dbałem o realną wartość dla użytkowników. Chętnie wniosę to doświadczenie do zespołu. Moje ostatnie projekty: narzędzia SaaS dla kadr."
+  },
+  {
+    "person": {
+      "id": "candidate-edyta-szulc",
+      "role": "candidate",
+      "name": "Edyta Szulc",
+      "headline": "Marketing Manager · AI",
+      "bio": "",
+      "location": "Warszawa",
+      "cv": "Edyta Szulc — Marketing Manager · AI\nOstatnie lata pracy: kampanie wspierane AI.",
+      "exampleScore": 76,
+      "exampleSummary": "Doświadczenie: kampanie wspierane AI. Warto dopytać o własny udział.",
+      "supporting": true
+    },
+    "submittedAt": "2026-09-29T12:21:00.000Z",
+    "answer": "Z sukcesem prowadziłam inicjatywy AI od pomysłu do wdrożenia. Łączę biznes, technologię i potrzeby użytkowników. Moje ostatnie projekty: kampanie wspierane AI.",
+    "workSample": {
+      "task": "Zespół potrzebował szybciej tworzyć treści do kampanii.",
+      "ownPart": "Wprowadziłam narzędzia AI i przeszkoliłam zespół z promptów.",
+      "result": "Tworzymy znacznie więcej treści niż wcześniej."
+    }
+  },
+  {
+    "person": {
+      "id": "candidate-klaudia-rybak",
+      "role": "candidate",
+      "name": "Klaudia Rybak",
+      "headline": "Social Media Manager",
+      "bio": "",
+      "location": "Warszawa",
+      "cv": "Klaudia Rybak — Social Media Manager\nOstatnie lata pracy: media społecznościowe.",
+      "exampleScore": 65,
+      "exampleSummary": "Doświadczenie: media społecznościowe. Warto dopytać o własny udział.",
+      "supporting": true
+    },
+    "submittedAt": "2026-09-29T13:43:00.000Z",
+    "answer": "Mam doświadczenie w discovery, ustalaniu priorytetów i wdrażaniu AI. Szukam roli, w której dalej rozwinę te umiejętności. Moje ostatnie projekty: media społecznościowe."
+  },
+  {
+    "person": {
+      "id": "candidate-alicja-moroz",
+      "role": "candidate",
+      "name": "Alicja Moroz",
+      "headline": "Product Manager · e-commerce",
+      "bio": "",
+      "location": "Warszawa",
+      "cv": "Alicja Moroz — Product Manager · e-commerce\nOstatnie lata pracy: wyszukiwarka w sklepie.",
+      "exampleScore": 81,
+      "exampleSummary": "Doświadczenie: wyszukiwarka w sklepie. Warto dopytać o własny udział.",
+      "supporting": true
+    },
+    "submittedAt": "2026-09-29T15:05:00.000Z",
+    "answer": "Usprawniałam procesy z wykorzystaniem AI i dbałam o realną wartość dla użytkowników. Chętnie wniosę to doświadczenie do zespołu. Moje ostatnie projekty: wyszukiwarka w sklepie."
+  },
+  {
+    "person": {
+      "id": "candidate-natalia",
+      "role": "candidate",
+      "name": "Natalia Bąk",
+      "headline": "AI Product Owner",
+      "bio": "",
+      "location": "Warszawa",
+      "cv": "Natalia Bąk — AI Product Owner\n2022–2026: asystenci AI dla obsługi klienta. Backlog, współpraca z zespołem danych i wdrożenia.",
+      "exampleScore": 93,
+      "exampleSummary": "Bardzo dobrze opisane doświadczenie z asystentami AI. Warto poprosić o konkretny przykład decyzji.",
+      "supporting": true
+    },
+    "submittedAt": "2026-09-29T16:04:00.000Z",
+    "answer": "Z pasją wdrażam rozwiązania AI, które przynoszą mierzalną wartość. Łączę strategię, dane i empatię wobec użytkownika, prowadząc produkt od discovery do wdrożenia."
+  },
+  {
+    "person": {
+      "id": "candidate-grzegorz-hajduk",
+      "role": "candidate",
+      "name": "Grzegorz Hajduk",
+      "headline": "Kierownik operacyjny",
+      "bio": "",
+      "location": "Poznań",
+      "cv": "Grzegorz Hajduk — Kierownik operacyjny\nOstatnie lata pracy: operacje magazynowe.",
+      "exampleScore": 74,
+      "exampleSummary": "Doświadczenie: operacje magazynowe. Warto dopytać o własny udział.",
+      "supporting": true
+    },
+    "submittedAt": "2026-09-30T06:11:00.000Z",
+    "answer": "Z sukcesem prowadziłem inicjatywy AI od pomysłu do wdrożenia. Łączę biznes, technologię i potrzeby użytkowników. Moje ostatnie projekty: operacje magazynowe.",
+    "workSample": {
+      "task": "Magazynierzy codziennie przepisywali braki z kartek do arkusza.",
+      "ownPart": "Zbudowałem prosty formularz w telefonie i sam testowałem go na jednej zmianie przez dwa tygodnie. Rozpoznawanie zdjęć odłożyłem, bo było za wolne.",
+      "result": "Braki widać tego samego dnia, a nie następnego. Druga zmiana korzysta z formularza rzadziej."
+    }
+  },
+  {
+    "person": {
+      "id": "candidate-stefan-krawiec",
+      "role": "candidate",
+      "name": "Stefan Krawiec",
+      "headline": "Handlowiec",
+      "bio": "",
+      "location": "Katowice",
+      "cv": "Stefan Krawiec — Handlowiec\nOstatnie lata pracy: sprzedaż B2B.",
+      "exampleScore": 58,
+      "exampleSummary": "Doświadczenie: sprzedaż B2B. Warto dopytać o własny udział.",
+      "supporting": true
+    },
+    "submittedAt": "2026-09-30T07:33:00.000Z",
+    "answer": "Mam doświadczenie w discovery, ustalaniu priorytetów i wdrażaniu AI. Szukam roli, w której dalej rozwinę te umiejętności. Moje ostatnie projekty: sprzedaż B2B."
+  },
+  {
+    "person": {
+      "id": "candidate-karol-zawada",
+      "role": "candidate",
+      "name": "Karol Zawada",
+      "headline": "Kierownik projektów IT",
+      "bio": "",
+      "location": "Katowice",
+      "cv": "Karol Zawada — Kierownik projektów IT\nOstatnie lata pracy: wdrożenia ERP.",
+      "exampleScore": 78,
+      "exampleSummary": "Doświadczenie: wdrożenia ERP. Warto dopytać o własny udział.",
+      "supporting": true
+    },
+    "submittedAt": "2026-09-30T08:32:00.000Z",
+    "answer": "Usprawniałem procesy z wykorzystaniem AI i dbałem o realną wartość dla użytkowników. Chętnie wniosę to doświadczenie do zespołu. Moje ostatnie projekty: wdrożenia ERP.",
+    "workSample": {
+      "task": "Klient chciał zautomatyzować obieg dokumentów w systemie ERP.",
+      "ownPart": "Pilnowałem harmonogramu i budżetu oraz raportowałem postępy.",
+      "result": "Projekt oddaliśmy w terminie."
+    }
+  },
+  {
+    "person": {
+      "id": "candidate-zofia-krupa",
+      "role": "candidate",
+      "name": "Zofia Krupa",
+      "headline": "Junior Product Manager",
+      "bio": "",
+      "location": "Kraków",
+      "cv": "Zofia Krupa — Junior Product Manager\nOstatnie lata pracy: aplikacje dla studentów.",
+      "exampleScore": 70,
+      "exampleSummary": "Doświadczenie: aplikacje dla studentów. Warto dopytać o własny udział.",
+      "supporting": true
+    },
+    "submittedAt": "2026-09-30T09:54:00.000Z",
+    "answer": "Z sukcesem prowadziłam inicjatywy AI od pomysłu do wdrożenia. Łączę biznes, technologię i potrzeby użytkowników. Moje ostatnie projekty: aplikacje dla studentów."
+  },
+  {
+    "person": {
+      "id": "candidate-robert-kania",
+      "role": "candidate",
+      "name": "Robert Kania",
+      "headline": "Head of AI Products",
+      "bio": "",
+      "location": "Warszawa",
+      "cv": "Robert Kania — Head of AI Products\nOstatnie lata pracy: transformacja cyfrowa.",
+      "exampleScore": 94,
+      "exampleSummary": "Doświadczenie: transformacja cyfrowa. Warto dopytać o własny udział.",
+      "supporting": true
+    },
+    "submittedAt": "2026-09-30T11:16:00.000Z",
+    "answer": "Rozwijam rozwiązania AI, które przynoszą mierzalne efekty. Sprawnie współpracuję z zespołami technicznymi i biznesem. Moje ostatnie projekty: transformacja cyfrowa.",
+    "workSample": {
+      "task": "Organizacja chciała przyspieszyć transformację i lepiej wykorzystać swoje dane.",
+      "ownPart": "Odpowiadałem za całość: strategię, ludzi, budżet i komunikację. Szczegóły prowadziły zespoły.",
+      "result": "Wdrożyliśmy kilkanaście inicjatyw AI w całej organizacji."
+    }
+  },
+  {
+    "person": {
+      "id": "candidate-kinga-sowinska",
+      "role": "candidate",
+      "name": "Kinga Sowińska",
+      "headline": "Product Manager · edukacja",
+      "bio": "",
+      "location": "Poznań",
+      "cv": "Kinga Sowińska — Product Manager · edukacja\nOstatnie lata pracy: platformy edukacyjne.",
+      "exampleScore": 77,
+      "exampleSummary": "Doświadczenie: platformy edukacyjne. Warto dopytać o własny udział.",
+      "supporting": true
+    },
+    "submittedAt": "2026-09-30T12:15:00.000Z",
+    "answer": "Usprawniałam procesy z wykorzystaniem AI i dbałam o realną wartość dla użytkowników. Chętnie wniosę to doświadczenie do zespołu. Moje ostatnie projekty: platformy edukacyjne."
+  },
+  {
+    "person": {
+      "id": "candidate-mikolaj-stec",
+      "role": "candidate",
+      "name": "Mikołaj Stec",
+      "headline": "Data Analyst",
+      "bio": "",
+      "location": "Katowice",
+      "cv": "Mikołaj Stec — Data Analyst\nOstatnie lata pracy: raporty dla sprzedaży.",
+      "exampleScore": 67,
+      "exampleSummary": "Doświadczenie: raporty dla sprzedaży. Warto dopytać o własny udział.",
+      "supporting": true
+    },
+    "submittedAt": "2026-09-30T13:37:00.000Z",
+    "answer": "Z sukcesem prowadziłem inicjatywy AI od pomysłu do wdrożenia. Łączę biznes, technologię i potrzeby użytkowników. Moje ostatnie projekty: raporty dla sprzedaży."
+  },
+  {
+    "person": {
+      "id": "candidate-kamil",
+      "role": "candidate",
+      "name": "Kamil Sowa",
+      "headline": "Analityk procesów · operacje",
+      "bio": "",
+      "location": "Łódź",
+      "cv": "Kamil Sowa — analityk procesów\n2019–2026: mapowanie procesów w centrum usług finansowych. Raporty, automatyzacje w arkuszach i szkolenia zespołów.",
+      "exampleScore": 68,
+      "exampleSummary": "Doświadczenie w procesach operacyjnych. Mniej informacji o prowadzeniu produktu.",
+      "supporting": true
+    },
+    "submittedAt": "2026-09-30T14:59:00.000Z",
+    "answer": "Nie miałem stanowiska Product Managera, ale od siedmiu lat usprawniam procesy finansowe. Chcę robić to w zespole produktowym.",
+    "workSample": {
+      "task": "W dziale rozliczeń co miesiąc zostawało około 300 niewyjaśnionych płatności.",
+      "ownPart": "Przez dwa tygodnie siedziałem z zespołem i policzyłem powody. Zająłem się tylko najczęstszym: brakiem numeru faktury. Sam napisałem prosty skrypt i przez miesiąc sprawdzałem go równolegle z ręczną pracą.",
+      "result": "Po trzech miesiącach zostawało około 90 płatności. Skrypt nie radził sobie z płatnościami zbiorczymi, więc te nadal sprawdzał człowiek."
+    }
+  },
+  {
+    "person": {
+      "id": "candidate-iwona-sroka",
+      "role": "candidate",
+      "name": "Iwona Sroka",
+      "headline": "Digital Product Manager",
+      "bio": "",
+      "location": "Łódź",
+      "cv": "Iwona Sroka — Digital Product Manager\nOstatnie lata pracy: portale samoobsługowe.",
+      "exampleScore": 86,
+      "exampleSummary": "Doświadczenie: portale samoobsługowe. Warto dopytać o własny udział.",
+      "supporting": true
+    },
+    "submittedAt": "2026-09-30T16:21:00.000Z",
+    "answer": "Rozwijam rozwiązania AI, które przynoszą mierzalne efekty. Sprawnie współpracuję z zespołami technicznymi i biznesem. Moje ostatnie projekty: portale samoobsługowe.",
+    "workSample": {
+      "task": "Klienci zbyt często dzwonili na infolinię zamiast korzystać z portalu.",
+      "ownPart": "Uczestniczyłam w projekcie chatbota jako przedstawicielka biznesu.",
+      "result": ""
+    }
+  },
+  {
+    "person": {
+      "id": "candidate-rafal-jez",
+      "role": "candidate",
+      "name": "Rafał Jeż",
+      "headline": "Product Manager · energetyka",
+      "bio": "",
+      "location": "Katowice",
+      "cv": "Rafał Jeż — Product Manager · energetyka\nOstatnie lata pracy: prognozy zużycia energii.",
+      "exampleScore": 75,
+      "exampleSummary": "Doświadczenie: prognozy zużycia energii. Warto dopytać o własny udział.",
+      "supporting": true
+    },
+    "submittedAt": "2026-10-01T06:05:00.000Z",
+    "answer": "Usprawniałem procesy z wykorzystaniem AI i dbałem o realną wartość dla użytkowników. Chętnie wniosę to doświadczenie do zespołu. Moje ostatnie projekty: prognozy zużycia energii.",
+    "workSample": {
+      "task": "Prognozy zużycia dla klientów myliły się zimą i dział sprzedaży im nie ufał.",
+      "ownPart": "Porównałem błędy z dwóch zim i ustaliłem ze sprzedażą, jaki błąd jest do przyjęcia. Model poprawił analityk, a ja zdecydowałem, żeby pokazywać zakres zamiast jednej liczby.",
+      "result": "Średni błąd spadł z 18% do 11%. Dla nowych klientów prognoz nie pokazujemy."
+    }
+  },
+  {
+    "person": {
+      "id": "candidate-zbigniew-kostka",
+      "role": "candidate",
+      "name": "Zbigniew Kostka",
+      "headline": "Kierownik IT",
+      "bio": "",
+      "location": "Szczecin",
+      "cv": "Zbigniew Kostka — Kierownik IT\nOstatnie lata pracy: utrzymanie systemów.",
+      "exampleScore": 64,
+      "exampleSummary": "Doświadczenie: utrzymanie systemów. Warto dopytać o własny udział.",
+      "supporting": true
+    },
+    "submittedAt": "2026-10-01T07:27:00.000Z",
+    "answer": "Z sukcesem prowadziłem inicjatywy AI od pomysłu do wdrożenia. Łączę biznes, technologię i potrzeby użytkowników. Moje ostatnie projekty: utrzymanie systemów."
+  },
+  {
+    "person": {
+      "id": "candidate-norbert-kos",
+      "role": "candidate",
+      "name": "Norbert Kos",
+      "headline": "Product Owner · bankowość",
+      "bio": "",
+      "location": "Wrocław",
+      "cv": "Norbert Kos — Product Owner · bankowość\nOstatnie lata pracy: procesy kredytowe.",
+      "exampleScore": 80,
+      "exampleSummary": "Doświadczenie: procesy kredytowe. Warto dopytać o własny udział.",
+      "supporting": true
+    },
+    "submittedAt": "2026-10-01T08:49:00.000Z",
+    "answer": "Rozwijam rozwiązania AI, które przynoszą mierzalne efekty. Sprawnie współpracuję z zespołami technicznymi i biznesem. Moje ostatnie projekty: procesy kredytowe.",
+    "workSample": {
+      "task": "Analitycy długo sprawdzali dokumenty do wniosków kredytowych.",
+      "ownPart": "Zbierałem wymagania i pisałem zadania dla zespołu. Zakres ustalał dyrektor produktu.",
+      "result": "Sprawdzanie jest szybsze, ale nie mam dokładnych danych."
+    }
+  },
+  {
+    "person": {
+      "id": "candidate-marta-czyz",
+      "role": "candidate",
+      "name": "Marta Czyż",
+      "headline": "Product Manager · HR",
+      "bio": "",
+      "location": "Warszawa",
+      "cv": "Marta Czyż — Product Manager · HR\nOstatnie lata pracy: narzędzia HR.",
+      "exampleScore": 73,
+      "exampleSummary": "Doświadczenie: narzędzia HR. Warto dopytać o własny udział.",
+      "supporting": true
+    },
+    "submittedAt": "2026-10-01T09:48:00.000Z",
+    "answer": "Usprawniałam procesy z wykorzystaniem AI i dbałam o realną wartość dla użytkowników. Chętnie wniosę to doświadczenie do zespołu. Moje ostatnie projekty: narzędzia HR."
+  },
+  {
+    "person": {
+      "id": "candidate-urszula-bakowska",
+      "role": "candidate",
+      "name": "Urszula Bąkowska",
+      "headline": "Nauczycielka",
+      "bio": "",
+      "location": "Lublin",
+      "cv": "Urszula Bąkowska — Nauczycielka\nOstatnie lata pracy: edukacja.",
+      "exampleScore": 54,
+      "exampleSummary": "Doświadczenie: edukacja. Warto dopytać o własny udział.",
+      "supporting": true
+    },
+    "submittedAt": "2026-10-01T11:10:00.000Z",
+    "answer": "Z sukcesem prowadziłam inicjatywy AI od pomysłu do wdrożenia. Łączę biznes, technologię i potrzeby użytkowników. Moje ostatnie projekty: edukacja.",
+    "workSample": {
+      "task": "Chciałam szybciej przygotowywać materiały na lekcje.",
+      "ownPart": "Sama przygotowałam ćwiczenia z pomocą czatu AI i sprawdzałam błędy.",
+      "result": ""
+    }
+  },
+  {
+    "person": {
+      "id": "candidate-patrycja-lech",
+      "role": "candidate",
+      "name": "Patrycja Lech",
+      "headline": "Product Owner · AI",
+      "bio": "",
+      "location": "Łódź",
+      "cv": "Patrycja Lech — Product Owner · AI\nOstatnie lata pracy: obsługa reklamacji.",
+      "exampleScore": 78,
+      "exampleSummary": "Doświadczenie: obsługa reklamacji. Warto dopytać o własny udział.",
+      "supporting": true
+    },
+    "submittedAt": "2026-10-01T12:32:00.000Z",
+    "answer": "Rozwijam rozwiązania AI, które przynoszą mierzalne efekty. Sprawnie współpracuję z zespołami technicznymi i biznesem. Moje ostatnie projekty: obsługa reklamacji.",
+    "workSample": {
+      "task": "Reklamacje trafiały do jednej skrzynki i czekały średnio 4 dni na przydział.",
+      "ownPart": "Ręcznie przydzielałam je przez tydzień, żeby poznać reguły. Potem ustaliłam trzy kategorie na start i sprawdzałam pomyłki co piątek.",
+      "result": "Przydział trwa kilka godzin. Około 12% reklamacji nadal zmienia dział."
+    }
+  },
+  {
+    "person": {
+      "id": "candidate-olga",
+      "role": "candidate",
+      "name": "Olga Maj",
+      "headline": "Product Manager · e-commerce",
+      "bio": "",
+      "location": "Poznań",
+      "cv": "Olga Maj — Product Manager\n2020–2026: sklepy internetowe i narzędzia dla sprzedawców. Badania, testy A/B i rekomendacje produktów.",
+      "exampleScore": 85,
+      "exampleSummary": "Doświadczenie w badaniach i testach A/B. Produkty finansowe byłyby nowym obszarem.",
+      "supporting": true
+    },
+    "submittedAt": "2026-10-01T13:31:00.000Z",
+    "answer": "Prowadzę produkty od discovery do wdrożenia i podejmuję decyzje na podstawie danych. Chętnie wykorzystam doświadczenie z AI w narzędziach dla zespołów operacyjnych.",
+    "workSample": {
+      "task": "Sprzedawcy w sklepie internetowym długo pisali opisy produktów. Chcieliśmy, żeby pomogło w tym AI.",
+      "ownPart": "Przeprowadziłam pięć rozmów i test A/B na 1200 sprzedawcach. Gdy zobaczyłam wyniki, zarekomendowałam zatrzymanie projektu, choć funkcja była prawie gotowa.",
+      "result": "Opisy powstawały szybciej, ale zwroty wzrosły z 8% do 11%, bo AI dopisywała cechy, których produkt nie miał. Nie wdrożyliśmy tego."
+    }
+  },
+  {
+    "person": {
+      "id": "candidate-dawid-majchrzak",
+      "role": "candidate",
+      "name": "Dawid Majchrzak",
+      "headline": "Product Analyst",
+      "bio": "",
+      "location": "Warszawa",
+      "cv": "Dawid Majchrzak — Product Analyst\nOstatnie lata pracy: analityka w e-commerce.",
+      "exampleScore": 69,
+      "exampleSummary": "Doświadczenie: analityka w e-commerce. Warto dopytać o własny udział.",
+      "supporting": true
+    },
+    "submittedAt": "2026-10-01T14:53:00.000Z",
+    "answer": "Usprawniałem procesy z wykorzystaniem AI i dbałem o realną wartość dla użytkowników. Chętnie wniosę to doświadczenie do zespołu. Moje ostatnie projekty: analityka w e-commerce.",
+    "workSample": {
+      "task": "Wyszukiwarka sklepu nie zwracała wyników dla co ósmego zapytania.",
+      "ownPart": "Przejrzałem 500 pustych zapytań i pogrupowałem je. Zaproponowałem słownik synonimów zamiast nowej wyszukiwarki i sam przygotowałem pierwszą wersję.",
+      "result": "Pustych wyników jest 5% zamiast 12%. Nie sprawdziliśmy, czy wzrosła sprzedaż."
+    }
+  },
+  {
+    "person": {
+      "id": "candidate-magda-zieba",
+      "role": "candidate",
+      "name": "Magda Zięba",
+      "headline": "Product Manager · ubezpieczenia",
+      "bio": "",
+      "location": "Poznań",
+      "cv": "Magda Zięba — Product Manager · ubezpieczenia\nOstatnie lata pracy: obsługa szkód w ubezpieczeniach.",
+      "exampleScore": 92,
+      "exampleSummary": "Doświadczenie: obsługa szkód w ubezpieczeniach. Warto dopytać o własny udział.",
+      "supporting": true
+    },
+    "submittedAt": "2026-10-02T06:15:00.000Z",
+    "answer": "Skutecznie łączę analizę danych z rozmowami z użytkownikami. Prowadzę projekty od potrzeby do działającego rozwiązania. Moje ostatnie projekty: obsługa szkód w ubezpieczeniach.",
+    "workSample": {
+      "task": "Likwidatorzy czytali całe opisy szkód, żeby przypisać je do kategorii. Zajmowało to około 6 minut na sprawę.",
+      "ownPart": "Przeczytałam 150 opisów, spisałam reguły i sama prowadziłam rozmowy z ośmioma likwidatorami. Ograniczyłam start do szkód komunikacyjnych.",
+      "result": "Przypisanie trwa około 2 minut. W szkodach majątkowych model mylił kategorie, więc ich nie włączyliśmy."
+    }
+  },
+  {
+    "person": {
+      "id": "candidate-oskar-borek",
+      "role": "candidate",
+      "name": "Oskar Borek",
+      "headline": "Product Manager · fintech",
+      "bio": "",
+      "location": "Warszawa",
+      "cv": "Oskar Borek — Product Manager · fintech\nOstatnie lata pracy: płatności dla firm.",
+      "exampleScore": 77,
+      "exampleSummary": "Doświadczenie: płatności dla firm. Warto dopytać o własny udział.",
+      "supporting": true
+    },
+    "submittedAt": "2026-10-02T07:57:00.000Z",
+    "answer": "Rozwijam rozwiązania AI, które przynoszą mierzalne efekty. Sprawnie współpracuję z zespołami technicznymi i biznesem. Moje ostatnie projekty: płatności dla firm."
+  },
+  {
+    "person": {
+      "id": "candidate-teresa-golab",
+      "role": "candidate",
+      "name": "Teresa Gołąb",
+      "headline": "Specjalistka ds. szkoleń",
+      "bio": "",
+      "location": "Lublin",
+      "cv": "Teresa Gołąb — Specjalistka ds. szkoleń\nOstatnie lata pracy: szkolenia z AI.",
+      "exampleScore": 66,
+      "exampleSummary": "Doświadczenie: szkolenia z AI. Warto dopytać o własny udział.",
+      "supporting": true
+    },
+    "submittedAt": "2026-10-02T09:16:00.000Z",
+    "answer": "Usprawniałam procesy z wykorzystaniem AI i dbałam o realną wartość dla użytkowników. Chętnie wniosę to doświadczenie do zespołu. Moje ostatnie projekty: szkolenia z AI.",
+    "workSample": {
+      "task": "Pracownicy nie wiedzieli, jak korzystać z AI w codziennej pracy.",
+      "ownPart": "Przygotowałam program szkoleń i poprowadziłam dziesięć grup.",
+      "result": "Uczestnicy ocenili szkolenia bardzo dobrze."
+    }
+  },
+  {
+    "person": {
+      "id": "candidate-damian-gil",
+      "role": "candidate",
+      "name": "Damian Gil",
+      "headline": "AI Consultant",
+      "bio": "",
+      "location": "Warszawa",
+      "cv": "Damian Gil — AI Consultant\nOstatnie lata pracy: doradztwo we wdrożeniach AI.",
+      "exampleScore": 84,
+      "exampleSummary": "Doświadczenie: doradztwo we wdrożeniach AI. Warto dopytać o własny udział.",
+      "supporting": true
+    },
+    "submittedAt": "2026-10-02T10:58:00.000Z",
+    "answer": "Skutecznie łączę analizę danych z rozmowami z użytkownikami. Prowadzę projekty od potrzeby do działającego rozwiązania. Moje ostatnie projekty: doradztwo we wdrożeniach AI."
+  },
+  {
+    "person": {
+      "id": "candidate-celina-mroz",
+      "role": "candidate",
+      "name": "Celina Mróz",
+      "headline": "Customer Success Manager",
+      "bio": "",
+      "location": "Kraków",
+      "cv": "Celina Mróz — Customer Success Manager\nOstatnie lata pracy: wdrożenia u klientów B2B.",
+      "exampleScore": 75,
+      "exampleSummary": "Doświadczenie: wdrożenia u klientów B2B. Warto dopytać o własny udział.",
+      "supporting": true
+    },
+    "submittedAt": "2026-10-02T12:40:00.000Z",
+    "answer": "Rozwijam rozwiązania AI, które przynoszą mierzalne efekty. Sprawnie współpracuję z zespołami technicznymi i biznesem. Moje ostatnie projekty: wdrożenia u klientów B2B."
+  },
+  {
+    "person": {
+      "id": "candidate-natasza-wieczorek",
+      "role": "candidate",
+      "name": "Natasza Wieczorek",
+      "headline": "Tester oprogramowania",
+      "bio": "",
+      "location": "Kraków",
+      "cv": "Natasza Wieczorek — Tester oprogramowania\nOstatnie lata pracy: testy aplikacji.",
+      "exampleScore": 63,
+      "exampleSummary": "Doświadczenie: testy aplikacji. Warto dopytać o własny udział.",
+      "supporting": true
+    },
+    "submittedAt": "2026-10-02T13:59:00.000Z",
+    "answer": "Usprawniałam procesy z wykorzystaniem AI i dbałam o realną wartość dla użytkowników. Chętnie wniosę to doświadczenie do zespołu. Moje ostatnie projekty: testy aplikacji.",
+    "workSample": {
+      "task": "Asystent dla prawników podawał czasem nieistniejące przepisy.",
+      "ownPart": "Ułożyłam zestaw 90 pytań kontrolnych i sprawdzałam odpowiedzi po każdej zmianie. Zaproponowałam, żeby bez źródła asystent nie odpowiadał.",
+      "result": "Zmyślonych przepisów w zestawie było 2 zamiast 17. Asystent częściej odmawia odpowiedzi."
+    }
+  },
+  {
+    "person": {
+      "id": "candidate-dorota-kubiak",
+      "role": "candidate",
+      "name": "Dorota Kubiak",
+      "headline": "Product Manager · medycyna",
+      "bio": "",
+      "location": "Lublin",
+      "cv": "Dorota Kubiak — Product Manager · medycyna\nOstatnie lata pracy: rejestracja pacjentów.",
+      "exampleScore": 79,
+      "exampleSummary": "Doświadczenie: rejestracja pacjentów. Warto dopytać o własny udział.",
+      "supporting": true
+    },
+    "submittedAt": "2026-10-02T15:41:00.000Z",
+    "answer": "Skutecznie łączę analizę danych z rozmowami z użytkownikami. Prowadzę projekty od potrzeby do działającego rozwiązania. Moje ostatnie projekty: rejestracja pacjentów.",
+    "workSample": {
+      "task": "Rejestratorki przepisywały skierowania ze zdjęć do systemu.",
+      "ownPart": "Zebrałam 120 skierowań, z lekarką oznaczyłyśmy pola ryzykowne i zdecydowałam, że te pola zawsze potwierdza człowiek.",
+      "result": "Wpisanie skierowania trwa 1 minutę zamiast 3. Odręczne pismo pominęliśmy."
+    }
+  },
+  {
+    "person": {
+      "id": "candidate-igor",
+      "role": "candidate",
+      "name": "Igor Czech",
+      "headline": "Senior Product Manager",
+      "bio": "",
+      "location": "Kraków",
+      "cv": "Igor Czech — Senior Product Manager\n2016–2026: platformy B2B i zarządzanie zespołami produktowymi. Strategia, roadmapa i transformacja AI.",
+      "exampleScore": 90,
+      "exampleSummary": "Duże doświadczenie w platformach B2B i strategii. Warto sprawdzić, jak blisko pracuje z użytkownikami.",
+      "supporting": true
+    },
+    "submittedAt": "2026-10-03T06:18:00.000Z",
+    "answer": "Buduję strategię i kulturę produktową opartą na danych. Odpowiadałem za transformację AI w organizacji i rozwój platformy B2B dla kluczowych klientów.",
+    "workSample": {
+      "task": "Zarząd oczekiwał wprowadzenia AI do platformy dla klientów biznesowych w ciągu roku.",
+      "ownPart": "Odpowiadałem za strategię, budżet i roadmapę oraz zatrudniłem dwóch Product Managerów. Rozmowy z klientami i decyzje o zakresie prowadzili oni.",
+      "result": "Uruchomiliśmy trzy funkcje AI w terminie. Nie mierzyliśmy, jak często klienci z nich korzystają."
+    }
+  },
+  {
+    "person": {
+      "id": "candidate-sebastian-rokita",
+      "role": "candidate",
+      "name": "Sebastian Rokita",
+      "headline": "Product Owner",
+      "bio": "",
+      "location": "Lublin",
+      "cv": "Sebastian Rokita — Product Owner\nOstatnie lata pracy: systemy dla sklepów.",
+      "exampleScore": 73,
+      "exampleSummary": "Doświadczenie: systemy dla sklepów. Warto dopytać o własny udział.",
+      "supporting": true
+    },
+    "submittedAt": "2026-10-03T07:37:00.000Z",
+    "answer": "Rozwijam rozwiązania AI, które przynoszą mierzalne efekty. Sprawnie współpracuję z zespołami technicznymi i biznesem. Moje ostatnie projekty: systemy dla sklepów."
+  },
+  {
+    "person": {
+      "id": "candidate-konrad-sek",
+      "role": "candidate",
+      "name": "Konrad Sęk",
+      "headline": "Student informatyki",
+      "bio": "",
+      "location": "Gdańsk",
+      "cv": "Konrad Sęk — Student informatyki\nOstatnie lata pracy: projekty studenckie.",
+      "exampleScore": 47,
+      "exampleSummary": "Doświadczenie: projekty studenckie. Warto dopytać o własny udział.",
+      "supporting": true
+    },
+    "submittedAt": "2026-10-03T09:19:00.000Z",
+    "answer": "Usprawniałem procesy z wykorzystaniem AI i dbałem o realną wartość dla użytkowników. Chętnie wniosę to doświadczenie do zespołu. Moje ostatnie projekty: projekty studenckie."
+  },
+  {
+    "person": {
+      "id": "candidate-tadeusz-wnuk",
+      "role": "candidate",
+      "name": "Tadeusz Wnuk",
+      "headline": "Product Manager",
+      "bio": "",
+      "location": "Rzeszów",
+      "cv": "Tadeusz Wnuk — Product Manager\nOstatnie lata pracy: aplikacje dla przemysłu.",
+      "exampleScore": 78,
+      "exampleSummary": "Doświadczenie: aplikacje dla przemysłu. Warto dopytać o własny udział.",
+      "supporting": true
+    },
+    "submittedAt": "2026-10-03T11:01:00.000Z",
+    "answer": "Skutecznie łączę analizę danych z rozmowami z użytkownikami. Prowadzę projekty od potrzeby do działającego rozwiązania. Moje ostatnie projekty: aplikacje dla przemysłu."
+  },
+  {
+    "person": {
+      "id": "candidate-ilona-skiba",
+      "role": "candidate",
+      "name": "Ilona Skiba",
+      "headline": "Project Manager",
+      "bio": "",
+      "location": "Gdańsk",
+      "cv": "Ilona Skiba — Project Manager\nOstatnie lata pracy: projekty w turystyce.",
+      "exampleScore": 69,
+      "exampleSummary": "Doświadczenie: projekty w turystyce. Warto dopytać o własny udział.",
+      "supporting": true
+    },
+    "submittedAt": "2026-10-03T12:20:00.000Z",
+    "answer": "Rozwijam rozwiązania AI, które przynoszą mierzalne efekty. Sprawnie współpracuję z zespołami technicznymi i biznesem. Moje ostatnie projekty: projekty w turystyce."
+  },
+  {
+    "person": {
+      "id": "candidate-hubert-pajak",
+      "role": "candidate",
+      "name": "Hubert Pająk",
+      "headline": "AI Product Lead",
+      "bio": "",
+      "location": "Wrocław",
+      "cv": "Hubert Pająk — AI Product Lead\nOstatnie lata pracy: asystenci AI dla sprzedaży.",
+      "exampleScore": 91,
+      "exampleSummary": "Doświadczenie: asystenci AI dla sprzedaży. Warto dopytać o własny udział.",
+      "supporting": true
+    },
+    "submittedAt": "2026-10-03T14:02:00.000Z",
+    "answer": "Mam doświadczenie w discovery, ustalaniu priorytetów i wdrażaniu AI. Szukam roli, w której dalej rozwinę te umiejętności. Moje ostatnie projekty: asystenci AI dla sprzedaży."
+  },
+  {
+    "person": {
+      "id": "candidate-justyna-klos",
+      "role": "candidate",
+      "name": "Justyna Kłos",
+      "headline": "Product Owner · finanse",
+      "bio": "",
+      "location": "Wrocław",
+      "cv": "Justyna Kłos — Product Owner · finanse\nOstatnie lata pracy: rozliczenia faktur.",
+      "exampleScore": 76,
+      "exampleSummary": "Doświadczenie: rozliczenia faktur. Warto dopytać o własny udział.",
+      "supporting": true
+    },
+    "submittedAt": "2026-10-04T06:14:00.000Z",
+    "answer": "Skutecznie łączę analizę danych z rozmowami z użytkownikami. Prowadzę projekty od potrzeby do działającego rozwiązania. Moje ostatnie projekty: rozliczenia faktur.",
+    "workSample": {
+      "task": "Księgowe szukały przyczyn niezgodności faktur z zamówieniami w trzech systemach.",
+      "ownPart": "Rozpisałam 80 niezgodności na typy i wybrałam dwa najczęstsze. Zrezygnowałam z modelu językowego, bo wystarczyły reguły.",
+      "result": "Te dwa typy znikają bez udziału księgowej. To około 45% wszystkich niezgodności."
+    }
+  },
+  {
+    "person": {
+      "id": "candidate-emil-wojtowicz",
+      "role": "candidate",
+      "name": "Emil Wójtowicz",
+      "headline": "Product Designer",
+      "bio": "",
+      "location": "Wrocław",
+      "cv": "Emil Wójtowicz — Product Designer\nOstatnie lata pracy: projektowanie aplikacji.",
+      "exampleScore": 66,
+      "exampleSummary": "Doświadczenie: projektowanie aplikacji. Warto dopytać o własny udział.",
+      "supporting": true
+    },
+    "submittedAt": "2026-10-04T07:56:00.000Z",
+    "answer": "Rozwijam rozwiązania AI, które przynoszą mierzalne efekty. Sprawnie współpracuję z zespołami technicznymi i biznesem. Moje ostatnie projekty: projektowanie aplikacji."
+  },
+  {
+    "person": {
+      "id": "candidate-renata-bielak",
+      "role": "candidate",
+      "name": "Renata Bielak",
+      "headline": "Product Manager · logistyka",
+      "bio": "",
+      "location": "Poznań",
+      "cv": "Renata Bielak — Product Manager · logistyka\nOstatnie lata pracy: planowanie dostaw.",
+      "exampleScore": 83,
+      "exampleSummary": "Doświadczenie: planowanie dostaw. Warto dopytać o własny udział.",
+      "supporting": true
+    },
+    "submittedAt": "2026-10-04T09:15:00.000Z",
+    "answer": "Mam doświadczenie w discovery, ustalaniu priorytetów i wdrażaniu AI. Szukam roli, w której dalej rozwinę te umiejętności. Moje ostatnie projekty: planowanie dostaw.",
+    "workSample": {
+      "task": "Dyspozytorzy ręcznie układali trasy w arkuszu, codziennie od 5 rano.",
+      "ownPart": "Spędziłam z nimi trzy poranki, zmierzyłam czas i wybrałam jeden magazyn na próbę. Algorytm przygotował dostawca, a ja ustaliłam, kiedy dyspozytor może go poprawić.",
+      "result": "Układanie tras skróciło się z 90 do 35 minut. Przy zwrotach nadal trzeba je poprawiać ręcznie."
+    }
+  },
+  {
+    "person": {
+      "id": "candidate-julia",
+      "role": "candidate",
+      "name": "Julia Rak",
+      "headline": "Graphic Designer",
+      "bio": "",
+      "location": "Wrocław",
+      "cv": "Julia Rak — Graphic Designer\n2023–2026: grafiki, strony i materiały reklamowe dla małych firm. Korzystanie z narzędzi AI do tekstów i obrazów.",
+      "exampleScore": 57,
+      "exampleSummary": "Doświadczenie w projektowaniu graficznym. Brak informacji o prowadzeniu produktu.",
+      "supporting": true
+    },
+    "submittedAt": "2026-10-04T10:57:00.000Z",
+    "answer": "Interesuję się AI i codziennie korzystam z ChatGPT. Szybko się uczę i chcę się rozwijać jako Product Manager w ciekawej firmie.",
+    "workSample": {
+      "task": "Musiałam przygotowywać grafiki i teksty na stronę.",
+      "ownPart": "Używałam ChatGPT do pisania tekstów i poprawiałam je.",
+      "result": ""
+    }
+  },
+  {
+    "person": {
+      "id": "candidate-bartosz-kurek",
+      "role": "candidate",
+      "name": "Bartosz Kurek",
+      "headline": "Product Manager",
+      "bio": "",
+      "location": "Szczecin",
+      "cv": "Bartosz Kurek — Product Manager\nOstatnie lata pracy: aplikacje mobilne.",
+      "exampleScore": 75,
+      "exampleSummary": "Doświadczenie: aplikacje mobilne. Warto dopytać o własny udział.",
+      "supporting": true
+    },
+    "submittedAt": "2026-10-04T12:39:00.000Z",
+    "answer": "Skutecznie łączę analizę danych z rozmowami z użytkownikami. Prowadzę projekty od potrzeby do działającego rozwiązania. Moje ostatnie projekty: aplikacje mobilne."
+  },
+  {
+    "person": {
+      "id": "candidate-leon-michalak",
+      "role": "candidate",
+      "name": "Leon Michalak",
+      "headline": "Freelancer · automatyzacje",
+      "bio": "",
+      "location": "Poznań",
+      "cv": "Leon Michalak — Freelancer · automatyzacje\nOstatnie lata pracy: automatyzacje dla małych firm.",
+      "exampleScore": 62,
+      "exampleSummary": "Doświadczenie: automatyzacje dla małych firm. Warto dopytać o własny udział.",
+      "supporting": true
+    },
+    "submittedAt": "2026-10-05T06:03:00.000Z",
+    "answer": "Rozwijam rozwiązania AI, które przynoszą mierzalne efekty. Sprawnie współpracuję z zespołami technicznymi i biznesem. Moje ostatnie projekty: automatyzacje dla małych firm.",
+    "workSample": {
+      "task": "Mała firma chciała automatyzacji ofert.",
+      "ownPart": "Połączyłem kilka narzędzi, używałem agentów, RAG i webhooków.",
+      "result": "Działa automatycznie."
+    }
+  },
+  {
+    "person": {
+      "id": "candidate-szymon-ptak",
+      "role": "candidate",
+      "name": "Szymon Ptak",
+      "headline": "Product Manager · AI",
+      "bio": "",
+      "location": "Warszawa",
+      "cv": "Szymon Ptak — Product Manager · AI\nOstatnie lata pracy: asystenci wiedzy.",
+      "exampleScore": 79,
+      "exampleSummary": "Doświadczenie: asystenci wiedzy. Warto dopytać o własny udział.",
+      "supporting": true
+    },
+    "submittedAt": "2026-10-05T07:45:00.000Z",
+    "answer": "Mam doświadczenie w discovery, ustalaniu priorytetów i wdrażaniu AI. Szukam roli, w której dalej rozwinę te umiejętności. Moje ostatnie projekty: asystenci wiedzy."
+  },
+  {
+    "person": {
+      "id": "candidate-halina-wrzos",
+      "role": "candidate",
+      "name": "Halina Wrzos",
+      "headline": "Specjalistka ds. procesów",
+      "bio": "",
+      "location": "Bydgoszcz",
+      "cv": "Halina Wrzos — Specjalistka ds. procesów\nOstatnie lata pracy: procesy w obsłudze zamówień.",
+      "exampleScore": 71,
+      "exampleSummary": "Doświadczenie: procesy w obsłudze zamówień. Warto dopytać o własny udział.",
+      "supporting": true
+    },
+    "submittedAt": "2026-10-05T09:27:00.000Z",
+    "answer": "Skutecznie łączę analizę danych z rozmowami z użytkownikami. Prowadzę projekty od potrzeby do działającego rozwiązania. Moje ostatnie projekty: procesy w obsłudze zamówień.",
+    "workSample": {
+      "task": "Zamówienia z e-maili wpisywały ręcznie trzy osoby, a błędy wychodziły dopiero przy wysyłce.",
+      "ownPart": "Policzyłam błędy z miesiąca i opisałam pięć najczęstszych. Razem z programistą ustaliłam, które zamówienia system może wpisać sam.",
+      "result": "Błędów przy wysyłce jest o połowę mniej. Zamówienia z załącznikami nadal wpisujemy ręcznie."
+    }
+  },
+  {
+    "person": {
+      "id": "candidate-adrian-wilk",
+      "role": "candidate",
+      "name": "Adrian Wilk",
+      "headline": "AI Strategy Manager",
+      "bio": "",
+      "location": "Warszawa",
+      "cv": "Adrian Wilk — AI Strategy Manager\nOstatnie lata pracy: strategia AI w usługach.",
+      "exampleScore": 96,
+      "exampleSummary": "Doświadczenie: strategia AI w usługach. Warto dopytać o własny udział.",
+      "supporting": true
+    },
+    "submittedAt": "2026-10-05T10:46:00.000Z",
+    "answer": "Z sukcesem prowadziłem inicjatywy AI od pomysłu do wdrożenia. Łączę biznes, technologię i potrzeby użytkowników. Moje ostatnie projekty: strategia AI w usługach."
+  },
+  {
+    "person": {
+      "id": "candidate-aneta-gawron",
+      "role": "candidate",
+      "name": "Aneta Gawron",
+      "headline": "UX Researcher · AI",
+      "bio": "",
+      "location": "Kraków",
+      "cv": "Aneta Gawron — UX Researcher · AI\nOstatnie lata pracy: badania użytkowników.",
+      "exampleScore": 77,
+      "exampleSummary": "Doświadczenie: badania użytkowników. Warto dopytać o własny udział.",
+      "supporting": true
+    },
+    "submittedAt": "2026-10-06T06:08:00.000Z",
+    "answer": "Mam doświadczenie w discovery, ustalaniu priorytetów i wdrażaniu AI. Szukam roli, w której dalej rozwinę te umiejętności. Moje ostatnie projekty: badania użytkowników.",
+    "workSample": {
+      "task": "Nie było wiadomo, dlaczego handlowcy nie korzystają z podpowiedzi AI.",
+      "ownPart": "Przeprowadziłam 14 rozmów i porównałam je z logami. Zaproponowałam pokazywanie źródła podpowiedzi. Zmianę zaprojektował i wdrożył zespół.",
+      "result": "Użycie wzrosło z 11% do 26% handlowców. Nowi pracownicy nadal pomijali podpowiedzi."
+    }
+  },
+  {
+    "person": {
+      "id": "candidate-artur-kozak",
+      "role": "candidate",
+      "name": "Artur Kozak",
+      "headline": "Konsultant ERP",
+      "bio": "",
+      "location": "Rzeszów",
+      "cv": "Artur Kozak — Konsultant ERP\nOstatnie lata pracy: wdrożenia ERP.",
+      "exampleScore": 68,
+      "exampleSummary": "Doświadczenie: wdrożenia ERP. Warto dopytać o własny udział.",
+      "supporting": true
+    },
+    "submittedAt": "2026-10-06T07:50:00.000Z",
+    "answer": "Skutecznie łączę analizę danych z rozmowami z użytkownikami. Prowadzę projekty od potrzeby do działającego rozwiązania. Moje ostatnie projekty: wdrożenia ERP."
+  }
+]

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { initialState, transition, stateSchema, type State } from "./model";
+import { comparableApplications, initialState, transition, stateSchema, type State } from "./model";
 const time = "2026-11-03T10:00:00.000Z";
 function as(state: State, id: string) {
   return transition(state, { type: "select_person", id });
@@ -33,7 +33,7 @@ describe("coherent browser scenario", () => {
     };
     expect(() => transition(s, input, time)).toThrow("Zatwierdź");
     expect(() => transition(submitted(), { ...input, consent: true }, time)).toThrow("już wysłana");
-    expect(s.applications).toHaveLength(1);
+    expect(s.applications).toHaveLength(initialState().applications.length);
   });
   it("preserves approved sources while profile and notes evolve", () => {
     const s = submitted();
@@ -137,5 +137,94 @@ describe("coherent browser scenario", () => {
     expect(() =>
       transition(state, { type: "publish", job: { ...updated, salaryMin: 500, salaryMax: 1 } }),
     ).toThrow();
+  });
+});
+
+describe("work sample and recruiter comparison", () => {
+  const value = {
+    task: "Klienci czekali zbyt długo na odpowiedź.",
+    ownPart: "Rozmawiałam z klientami i ustaliłam zakres.",
+    result: "Czas odpowiedzi skrócił się o połowę.",
+  };
+  const employer = (state = initialState()) => as(state, "employer-brightlabs");
+  const jobId = initialState().jobs[0].id;
+  const ids = (state: State) => comparableApplications(state, jobId).map((x) => x.id);
+  const choose = (state: State, round: "first" | "second", applicationIds: string[]) =>
+    transition(state, { type: "shortlist", jobId, round, applicationIds });
+
+  it("stores all, some or no answers with the application and rejects a too short one", () => {
+    const action = {
+      type: "submit" as const,
+      jobId: initialState().jobs[1].id,
+      notes: "",
+      generated: "",
+      answer: "Prowadziłam podobne wdrożenia przez dwa lata.",
+      consent: true,
+    };
+    const candidate = as(initialState(), "candidate-anna");
+    const last = (state: State) => state.applications.at(-1)?.workSample;
+    expect(last(transition(candidate, { ...action, workSample: value }))).toEqual(value);
+    expect(last(transition(candidate, action))).toBeUndefined();
+    const some = { ...value, result: "" };
+    expect(last(transition(candidate, { ...action, workSample: some }))).toEqual(some);
+    const none = { task: "", ownPart: "", result: "" };
+    expect(() => transition(candidate, { ...action, workSample: none })).toThrow();
+    const partial = { ...value, ownPart: "krótko" };
+    expect(() => transition(candidate, { ...action, workSample: partial })).toThrow();
+    const draft = transition(candidate, { ...action, type: "draft", workSample: partial });
+    expect(draft.drafts.at(-1)?.workSample).toEqual(partial);
+  });
+  it("lists open applications by submission date, not score", () => {
+    const list = comparableApplications(submitted(), jobId);
+    const dates = list.map((x) => x.events[0].at);
+    expect(list).toHaveLength(61);
+    expect(dates).toEqual([...dates].sort());
+    const scores = list.map((x) => x.score);
+    expect(scores).not.toEqual([...scores].sort((a, b) => b - a));
+  });
+  it("requires one to five people per round, in order, and keeps the first unchanged", () => {
+    const s = employer();
+    const open = ids(s);
+    expect(() => choose(s, "second", open.slice(0, 5))).toThrow("pierwszy wybór");
+    expect(() => choose(s, "first", [])).toThrow("co najmniej jedną");
+    expect(() => choose(s, "first", open.slice(0, 6))).toThrow("5");
+    expect(choose(s, "first", [open[0], open[0]]).shortlists[0].first).toEqual([open[0]]);
+    const first = choose(s, "first", open.slice(0, 5));
+    expect(() => choose(first, "first", open.slice(1, 6))).toThrow("już zapisany");
+    const second = choose(first, "second", open.slice(2, 7));
+    expect(second.shortlists).toEqual([
+      { jobId, first: open.slice(0, 5), second: open.slice(2, 7), reasons: {} },
+    ]);
+    const reasoned = transition(first, {
+      type: "shortlist",
+      jobId,
+      round: "second",
+      applicationIds: open.slice(0, 2),
+      reasons: { [open[0]]: " Jasny własny udział ", [open[1]]: " ", [open[5]]: "Niewybrana" },
+    });
+    expect(reasoned.shortlists[0].second).toEqual(open.slice(0, 2));
+    expect(reasoned.shortlists[0].reasons).toEqual({ [open[0]]: "Jasny własny udział" });
+    expect(transition(second, { type: "reset_shortlist", jobId }).shortlists).toEqual([]);
+  });
+  it("rejects another company and closed applications", () => {
+    const s = initialState();
+    expect(() => choose(as(s, "employer-northstar"), "first", ids(s).slice(0, 5))).toThrow(
+      "własnej firmy",
+    );
+    const closed = transition(employer(), {
+      type: "stage",
+      applicationId: "application-example",
+      stage: "rejected",
+      note: "",
+    });
+    expect(ids(closed)).not.toContain("application-example");
+    expect(() => choose(closed, "first", ids(s).slice(0, 5))).toThrow();
+  });
+  it("loads saves created before the comparison and rejects broken references", () => {
+    const { shortlists, ...old } = initialState();
+    expect(shortlists).toEqual([]);
+    expect(stateSchema.parse(old).shortlists).toEqual([]);
+    const broken = { ...initialState(), shortlists: [{ jobId, first: ["missing"], second: [] }] };
+    expect(stateSchema.safeParse(broken).success).toBe(false);
   });
 });
