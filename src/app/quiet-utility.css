@@ -673,6 +673,15 @@
 .quiet :is(.prototype-error, .error-message) {
   font-weight: 600;
 }
+.quiet .prototype-banner {
+  padding: 6px 20px;
+  border-bottom: 1px solid var(--qu-line-strong);
+  background: var(--gui-neutral-3);
+  color: var(--qu-ink);
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
 .quiet [data-slot="badge"] {
   border-radius: 4px;
   background: transparent;

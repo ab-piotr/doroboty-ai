@@ -32,6 +32,14 @@ export function Notice({ children }: { children: ReactNode }) {
     </div>
   );
 }
+/** Shown on every screen: the public link looks like a real job board. */
+function PrototypeBanner() {
+  return (
+    <aside className="prototype-banner" aria-label="Informacja o prototypie">
+      Prototyp na zaliczenie kursu. Oferty i osoby są fikcyjne. Nie wpisuj prawdziwych danych.
+    </aside>
+  );
+}
 export function PageTitle({ children, action }: { children: ReactNode; action?: ReactNode }) {
   return (
     <div className="page-heading">
@@ -187,6 +195,7 @@ export function Shell() {
             </nav>
           </aside>
           <div className="workspace">
+            <PrototypeBanner />
             <div className="topbar">
               <span>
                 {person.role === "candidate"
@@ -204,6 +213,7 @@ export function Shell() {
         </div>
       ) : (
         <>
+          <PrototypeBanner />
           <header className="bg-background/95 shadow-[var(--gui-divider-bottom-shadow)] backdrop-blur supports-[backdrop-filter]:bg-background/80">
             <div className="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-4 px-5 lg:px-8">
               <Link
