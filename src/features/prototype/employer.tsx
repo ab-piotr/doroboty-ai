@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate, useParams } from "react-router";
+import { BackLink } from "@/components/back-link";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -17,6 +18,20 @@ import { usePrototype } from "./store";
 import { Field } from "./workspace";
 import { Empty, NotFound, PageTitle } from "./shell";
 
+/** Opens the candidate list narrowed to one own offer. */
+export function JobApplicationsLink({ job }: { job: { id: string; title: string } }) {
+  const { state } = usePrototype();
+  const count = state.applications.filter((x) => x.jobId === job.id).length;
+  if (!count) return null;
+  return (
+    <Link
+      to={`/app/kandydaci?oferta=${job.id}`}
+      className={buttonVariants({ variant: "outline", size: "sm" })}
+    >
+      Zobacz aplikacje ({count})<span className="sr-only"> na ofertę {job.title}</span>
+    </Link>
+  );
+}
 export function EmployerJobs() {
   const { state } = usePrototype();
   const person = currentPerson(state)!;
@@ -49,12 +64,15 @@ export function EmployerJobs() {
                     {job.publicationStatus === "published" ? "Opublikowana" : "Szkic"}
                   </p>
                 </div>
-                <Link
-                  to={`/oferty/${job.slug}`}
-                  className={buttonVariants({ variant: "outline", size: "sm" })}
-                >
-                  Zobacz ofertę
-                </Link>
+                <div className="flex flex-wrap items-start gap-2">
+                  <JobApplicationsLink job={job} />
+                  <Link
+                    to={`/oferty/${job.slug}`}
+                    className={buttonVariants({ variant: "outline", size: "sm" })}
+                  >
+                    Zobacz ofertę
+                  </Link>
+                </div>
               </div>
             </article>
           ))
@@ -137,7 +155,10 @@ export function EmployerJobEditor() {
   }
   return (
     <>
-      <PageTitle>{existing ? "Edytuj ofertę" : "Nowa oferta"}</PageTitle>
+      <BackLink to="/app/oferty">Moje oferty</BackLink>
+      <PageTitle action={existing && <JobApplicationsLink job={existing} />}>
+        {existing ? "Edytuj ofertę" : "Nowa oferta"}
+      </PageTitle>
       <form className="prototype-form" onSubmit={publish}>
         <Field label="Nazwa stanowiska">
           <Input

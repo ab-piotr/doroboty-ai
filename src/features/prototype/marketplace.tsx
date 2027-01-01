@@ -23,6 +23,7 @@ import {
 } from "@/features/jobs/presentation";
 import type { JobWithCompany } from "@/features/jobs/types";
 import { usePrototype } from "./store";
+import { JobApplicationsLink } from "./employer";
 import { currentPerson, publishedJobs } from "./model";
 import { NotFound } from "./shell";
 import { cn } from "@/lib/utils";
@@ -349,6 +350,7 @@ export function JobPage() {
   const submitted = state.applications.find(
     (x) => x.candidateId === person?.id && x.jobId === job.id,
   );
+  const ownJob = person?.role === "employer" && person.companyId === job.companyId;
   const related = publishedJobs(state)
     .filter((x) => x.id !== job.id)
     .sort((a, b) => Number(b.category === job.category) - Number(a.category === job.category))
@@ -356,7 +358,11 @@ export function JobPage() {
   return (
     <article className="pp-offer-page pp-container pp-offer-main">
       <nav className="pp-offer-breadcrumb" aria-label="Powrót do ofert">
-        <BackLink to="/oferty">Wróć do ofert</BackLink>
+        {ownJob ? (
+          <BackLink to="/app/oferty">Wróć do moich ofert</BackLink>
+        ) : (
+          <BackLink to="/oferty">Wróć do ofert</BackLink>
+        )}
         <span>{job.company.name}</span>
       </nav>
       <div className="pp-offer-grid">
@@ -443,6 +449,12 @@ export function JobPage() {
                 >
                   Wybierz osobę i aplikuj
                 </Link>
+              ) : ownJob ? (
+                state.applications.some((x) => x.jobId === job.id) ? (
+                  <JobApplicationsLink job={job} />
+                ) : (
+                  <p>Nie ma jeszcze aplikacji na tę ofertę.</p>
+                )
               ) : (
                 <p>Aplikacje są dostępne z profilu kandydata.</p>
               )}

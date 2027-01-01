@@ -1,4 +1,5 @@
 import type { ReactNode, Ref } from "react";
+import { useSearchParams } from "react-router";
 import { BackLink } from "@/components/back-link";
 import { ProcessTimeline } from "@/components/process-timeline";
 import { RecordSheet } from "@/components/record-sheet";
@@ -42,7 +43,11 @@ export function ApplicationRecord({
   children?: ReactNode;
   footer?: ReactNode;
 }) {
+  const [params] = useSearchParams();
   const candidate = audience === "candidate";
+  // Returning keeps the list narrowed to the offer it was opened from.
+  const offer = params.get("oferta");
+  const candidates = `/app/kandydaci${offer ? `?oferta=${encodeURIComponent(offer)}` : ""}`;
   const title = candidate ? application.jobTitle : application.candidateName;
   const context = candidate ? application.candidateName : application.jobTitle;
   const submitted = history[0];
@@ -50,7 +55,7 @@ export function ApplicationRecord({
     <article className="recruiting-record">
       <header className="recruiting-header">
         <nav aria-label="Ścieżka nawigacji" className="record-breadcrumb">
-          <BackLink to={candidate ? "/app/aplikacje" : "/app/kandydaci"}>
+          <BackLink to={candidate ? "/app/aplikacje" : candidates}>
             {candidate ? "Moje aplikacje" : "Kandydaci"}
           </BackLink>
           <span aria-hidden="true">/</span>

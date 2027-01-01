@@ -433,8 +433,13 @@ export function ApplicationsPage({ employer = false }: { employer?: boolean }) {
   const person = currentPerson(state)!;
   const [query, setQuery] = useState("");
   const [params] = useSearchParams();
+  // An unknown or another company's offer in the address is ignored.
+  const offer = employer
+    ? state.jobs.find((x) => x.id === params.get("oferta") && x.companyId === person.companyId)
+    : undefined;
   const applications = state.applications.filter(
     (x) =>
+      (!offer || x.jobId === offer.id) &&
       (employer ? x.companyId === person.companyId : x.candidateId === person.id) &&
       `${x.candidateName} ${x.jobTitle}`
         .toLocaleLowerCase("pl")
@@ -442,14 +447,32 @@ export function ApplicationsPage({ employer = false }: { employer?: boolean }) {
   );
   return (
     <>
-      <PageTitle>{employer ? "Kandydaci" : "Moje aplikacje"}</PageTitle>
+      {offer && <BackLink to="/app/oferty">Moje oferty</BackLink>}
+      <PageTitle
+        action={
+          offer && (
+            <Link
+              to="/app/kandydaci"
+              className={buttonVariants({ variant: "outline", size: "sm" })}
+            >
+              Pokaż wszystkich kandydatów
+            </Link>
+          )
+        }
+      >
+        {offer ? `Kandydaci: ${offer.title}` : employer ? "Kandydaci" : "Moje aplikacje"}
+      </PageTitle>
       {params.has("wyslano") && (
         <Notice>
           <CheckCircle2 className="inline size-5" /> Aplikacja została wysłana.
         </Notice>
       )}
-      {employer && <ComparisonLinks />}
-      <Field label={employer ? "Szukaj kandydata lub oferty" : "Szukaj oferty"}>
+      {employer && <ComparisonLinks jobId={offer?.id} />}
+      <Field
+        label={
+          offer ? "Szukaj kandydata" : employer ? "Szukaj kandydata lub oferty" : "Szukaj oferty"
+        }
+      >
         <Input value={query} onChange={(e) => setQuery(e.target.value)} />
       </Field>
       {employer && applications.length > 0 && (
@@ -466,7 +489,9 @@ export function ApplicationsPage({ employer = false }: { employer?: boolean }) {
           employer ? (
             <article className="candidate-row" key={a.id}>
               <div>
-                <Link to={`/app/kandydaci/${a.id}`}>{a.candidateName}</Link>
+                <Link to={`/app/kandydaci/${a.id}${offer ? `?oferta=${offer.id}` : ""}`}>
+                  {a.candidateName}
+                </Link>
                 <p className="candidate-offer">{a.jobTitle}</p>
               </div>
               <p className="candidate-summary">{a.summary}</p>

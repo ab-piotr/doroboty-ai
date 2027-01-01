@@ -60,11 +60,11 @@ function answersTag(count: number) {
 const steps = ["Wybór ze zgłoszeń", "Porównanie przykładów", "Co się zmieniło"];
 
 /** Links from the candidate list to the comparison of each own offer. */
-export function ComparisonLinks() {
+export function ComparisonLinks({ jobId }: { jobId?: string }) {
   const { state } = usePrototype();
   const person = currentPerson(state)!;
   const jobs = state.jobs
-    .filter((job) => job.companyId === person.companyId)
+    .filter((job) => job.companyId === person.companyId && (!jobId || job.id === jobId))
     .map((job) => ({ job, count: comparableApplications(state, job.id).length }))
     .filter(
       ({ job, count }) => count >= 2 || state.shortlists.some((list) => list.jobId === job.id),
